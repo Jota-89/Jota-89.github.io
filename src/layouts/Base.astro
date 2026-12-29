@@ -1,0 +1,29 @@
+---
+import '@fontsource-variable/unbounded';
+import '@fontsource-variable/figtree';
+import '@fontsource-variable/manrope';
+import '../styles/global.css';
+import { GOATCOUNTER } from '../config.js';
+---
+<!doctype html>
+<html lang="es" data-lang="es" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#111411" />
+    <meta name="description" content="Jorge Arturo Chacón Azofeifa: ciencia de datos, machine learning, MLOps e ingeniería de datos." />
+    <title>Jorge Arturo Chacón Azofeifa | Data Science Engineer</title>
+    <script is:inline>
+      (() => {
+        try {
+          const saved = localStorage.getItem('tema-portfolio');
+          if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
+        } catch {}
+      })();
+    </script>
+  </head>
+  <body>
+    <slot />
+    {GOATCOUNTER && <script is:inline data-goatcounter={`https://${GOATCOUNTER}.goatcounter.com/count`} async src="https://gc.zgo.at/count.js"></script>}
+  </body>
+</html>

@@ -1,0 +1,104 @@
+---
+import T from './T.astro';
+const e = [
+  [['Datos', 'Data'], ['Extraigo, limpio y cargo los datos con procesos que corren solos.', 'I extract, clean and load the data with processes that run on their own.'], 'Glue, Redshift, RDS, S3, Airflow'],
+  [['Variables', 'Features'], ['Convierto los datos crudos en las variables que el modelo usa para aprender.', 'I turn raw data into the features the model learns from.'], 'Python, SQL, Pandas, PySpark'],
+  [['Entrenamiento', 'Training'], ['Entreno y comparo modelos, y me quedo con el que mejor responde.', 'I train and compare models, and keep the one that performs best.'], 'SageMaker, scikit-learn, PyTorch'],
+  [['Pruebas', 'Testing'], ['Cada cambio se prueba de forma automática antes de salir.', 'Every change is tested automatically before it ships.'], 'CI/CD, CodePipeline, CodeBuild'],
+  [['Despliegue', 'Deployment'], ['El modelo queda disponible para sus sistemas, al instante o por lotes.', 'The model becomes available to your systems, in real time or in batches.'], 'Lambda, API Gateway, Step Functions, Docker'],
+  [['Monitoreo', 'Monitoring'], ['Se revisa que siga funcionando y acertando. Si baja, se vuelve a entrenar.', 'It is checked to see that it keeps running and predicting well. If it drops, it is retrained.'], 'CloudWatch, Grafana, EventBridge'],
+];
+// Herramientas de cada etapa según la plataforma, en el mismo orden de las etapas
+const plataformas = {
+  AWS: e.map((x) => x[2]),
+  Azure: ['Data Factory, Data Lake Storage, Synapse', 'Azure ML, Feature Store', 'Azure ML Jobs, AutoML', 'Azure DevOps, GitHub Actions', 'Azure ML Endpoints', 'Azure Monitor, Model Monitoring'],
+  Databricks: ['Lakeflow, Delta Lake, Unity Catalog', 'Feature Engineering, PySpark', 'MLflow, Mosaic AI', 'Declarative Automation Bundles, CI/CD', 'Model Serving, Lakeflow Jobs', 'Data Quality Monitoring'],
+  Snowflake: ['Snowpipe, Dynamic Tables', 'Feature Store, Snowpark', 'Snowflake ML, Container Runtime', 'Experiments, CI/CD', 'Model Registry, Model Serving', 'ML Observability'],
+};
+const nombres = Object.keys(plataformas);
+---
+<section id="mlops" class="ancho aparece">
+  <h2><T es="El ciclo completo de MLOps" en="The full MLOps cycle" /></h2>
+  <p class="intro"><T es="Un modelo sirve cuando está en producción y se mantiene. Me encargo de todo el recorrido, desde los datos hasta el reentrenamiento. En producción he trabajado sobre todo en AWS; escoja una plataforma para ver con qué se arma el mismo ciclo." en="A model is useful once it is in production and kept healthy. I handle the whole path, from data to retraining. My production work has been mostly on AWS; pick a platform to see the tools for the same cycle." /></p>
+  <div class="plataformas" role="group" aria-label="Plataforma / Platform">
+    {nombres.map((p, i) => <button data-plat={p} aria-pressed={i === 0 ? 'true' : 'false'}>{p}</button>)}
+  </div>
+  <div class="ciclo">
+    <svg viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true">
+      <ellipse class="via" cx="500" cy="300" rx="390" ry="246" />
+      <ellipse class="flujo" cx="500" cy="300" rx="390" ry="246" />
+    </svg>
+    <i class="paquete" aria-hidden="true"></i>
+    {e.map(([n], i) => {
+      const a = (i * 60 - 90) * Math.PI / 180;
+      return <button class:list={['etapa', { activa: i === 0 }]} style={`left:${50 + 39 * Math.cos(a)}%;top:${50 + 41 * Math.sin(a)}%`}><b>{i + 1}</b><T es={n[0]} en={n[1]} /></button>;
+    })}
+    <div class="detalle">
+      {e.map(([n, d], i) => (
+        <div class:list={['ficha', { activa: i === 0 }]}>
+          <h3><T es={n[0]} en={n[1]} /></h3>
+          <p><T es={d[0]} en={d[1]} /></p>
+          {nombres.map((pl) => <p class:list={['herr', { activa: pl === 'AWS' }]} data-de={pl}>{plataformas[pl][i].split(', ').map((x) => <span>{x}</span>)}</p>)}
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+<script>
+  const caja = document.querySelector<HTMLElement>('.ciclo')!;
+  const etapas = [...caja.querySelectorAll<HTMLElement>('.etapa')];
+  const fichas = [...caja.querySelectorAll<HTMLElement>('.ficha')];
+  const paquete = caja.querySelector<HTMLElement>('.paquete')!;
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let p = 0, pausa = false, visible = false, antes = 0;
+  const activar = (i: number) => { etapas.forEach((x, j) => x.classList.toggle('activa', i === j)); fichas.forEach((x, j) => x.classList.toggle('activa', i === j)); };
+  const mover = () => { const a = (p * 60 - 90) * Math.PI / 180; paquete.style.left = `${50 + 39 * Math.cos(a)}%`; paquete.style.top = `${50 + 41 * Math.sin(a)}%`; };
+  etapas.forEach((x, i) => {
+    const elegir = () => { pausa = true; p = i; activar(i); mover(); };
+    x.addEventListener('click', elegir); x.addEventListener('pointerenter', elegir); x.addEventListener('focus', elegir);
+  });
+  caja.addEventListener('pointerleave', (ev) => { if (ev.pointerType === 'mouse') pausa = false; });
+  new IntersectionObserver(([x]) => (visible = x.isIntersecting)).observe(caja);
+  function paso(ahora: number) {
+    const dt = Math.min(50, ahora - antes); antes = ahora;
+    if (visible && !pausa) { p = (p + dt / 2800) % 6; activar(Math.floor(p + .1) % 6); mover(); }
+    requestAnimationFrame(paso);
+  }
+  const botones = document.querySelectorAll<HTMLButtonElement>('[data-plat]');
+  botones.forEach((b) => b.addEventListener('click', () => {
+    botones.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    caja.querySelectorAll<HTMLElement>('[data-de]').forEach((x) => x.classList.toggle('activa', x.dataset.de === b.dataset.plat));
+  }));
+  mover();
+  if (!quieto) requestAnimationFrame(paso);
+</script>
+<style>
+  .intro { max-width: 46ch; font-size: 1.2rem; margin-bottom: 2rem; }
+  .ciclo { position: relative; height: 37rem; }
+  svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  ellipse { fill: none; vector-effect: non-scaling-stroke; }
+  .via { stroke: var(--linea); stroke-width: 14; }
+  .flujo { stroke: var(--sol); stroke-width: 3; stroke-dasharray: 4 18; stroke-linecap: round; animation: correr 1.4s linear infinite; }
+  @keyframes correr { to { stroke-dashoffset: -44; } }
+  .paquete { position: absolute; width: 1.4rem; height: 1.4rem; margin: -.7rem; border-radius: 50%; background: #fff; box-shadow: 0 0 24px 8px var(--coral); }
+  .etapa { position: absolute; translate: -50% -50%; display: flex; align-items: center; gap: .6rem; white-space: nowrap; font: 700 1rem 'Unbounded Variable', sans-serif; color: var(--tinta); background: var(--panel); border: 2px solid var(--linea); border-radius: 999px; padding: .6rem 1.1rem .6rem .6rem; cursor: pointer; transition: background .25s, color .25s, scale .25s; }
+  .etapa b { display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: var(--fondo); color: var(--sol); font-size: .85rem; }
+  .etapa.activa { background: var(--sol); color: var(--fondo); border-color: var(--sol); scale: 1.08; }
+  .detalle { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: min(25rem, 44%); display: grid; text-align: center; }
+  .ficha { grid-area: 1 / 1; visibility: hidden; opacity: 0; transition: opacity .3s; }
+  .ficha.activa { visibility: visible; opacity: 1; }
+  h3 { color: var(--sol); margin-bottom: .5rem; }
+  .herr:not(.activa) { display: none; }
+  .plataformas { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
+  .plataformas button { font: 700 .95rem 'Figtree Variable', sans-serif; color: var(--tinta); background: none; border: 2px solid var(--linea); border-radius: 999px; padding: .4rem 1.2rem; cursor: pointer; }
+  .plataformas button[aria-pressed="true"] { background: var(--violeta); border-color: var(--violeta); color: var(--fondo); }
+  .herr { display: flex; flex-wrap: wrap; justify-content: center; gap: .35rem; margin-top: .9rem; }
+  .herr span { border: 1px solid var(--linea); border-radius: 999px; padding: .1rem .65rem; font-size: .82rem; color: var(--suave); }
+  @media (max-width: 56rem) {
+    .ciclo { height: auto; display: flex; flex-direction: column; align-items: stretch; gap: .5rem; }
+    svg, .paquete { display: none; }
+    .etapa { position: static; translate: none; }
+    .etapa.activa { scale: 1; }
+    .detalle { position: static; translate: none; width: auto; margin-top: 1rem; }
+  }
+</style>

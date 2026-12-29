@@ -1,0 +1,525 @@
+---
+import T from './T.astro';
+---
+<header class="hero-shell">
+  <nav class="ancho topbar" aria-label="Navegación principal">
+    <a class="wordmark" href="#" aria-label="Inicio">JA<span>.</span></a>
+    <div class="nav-links">
+      <a href="#sobre-mi"><T es="Sobre mí" en="About" /></a>
+      <a href="#servicios"><T es="Qué hago" en="What I do" /></a>
+      <a href="#mlops">MLOps</a>
+      <a href="#experiencia"><T es="Experiencia" en="Experience" /></a>
+      <a href="#investigacion"><T es="Proyectos" en="Projects" /></a>
+    </div>
+    <div class="controls">
+      <span class="idioma" role="group" aria-label="Idioma / Language"><button data-ir="es" aria-pressed="true">ES</button><button data-ir="en" aria-pressed="false">EN</button></span>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Cambiar tema" title="Cambiar tema"><span class="theme-symbol" aria-hidden="true">◐</span><span class="theme-label"><T es="Tema" en="Theme" /></span></button>
+    </div>
+  </nav>
+
+  <div class="ancho hero-content">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="status-dot"></span><T es="Ciencia de datos · Sistemas en producción" en="Data science · Production systems" /></p>
+      <h1>Jorge Arturo<br /><span>Chacón Azofeifa</span></h1>
+      <div class="intro-row">
+        <p class="intro"><T es="Investigo datos, construyo modelos y diseño sistemas que llevan la inteligencia desde el experimento hasta producción." en="I explore data, build models and engineer systems that take intelligence from experiment to production." /></p>
+        <div class="hero-actions">
+          <a class="boton" href="#investigacion"><T es="Ver proyectos" en="Explore projects" /> <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="#contacto"><T es="Hablemos" en="Get in touch" /> <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="visual-head"><span class="eyebrow"><T es="Dentro de un modelo" en="Inside a model" /></span><span class="live" data-step-counter><T es="01 / 09 · Regresión lineal" en="01 / 09 · Linear regression" /></span></div>
+      <canvas id="relieve" aria-hidden="true"></canvas>
+      <div class="visual-foot">
+        <p class="step-description" aria-live="off" data-step-description><T es="El ajuste lineal encuentra una tendencia entre observaciones." en="A linear fit finds a trend in observations." /></p>
+      </div>
+    </div>
+  </div>
+  <div class="ancho hero-bottom"><span class="scroll-mark">↓</span><span><T es="Desplazate para explorar" en="Scroll to explore" /></span><span class="hero-bottom-line"></span><span>01 / 09</span></div>
+</header>
+<script>
+  const botones = document.querySelectorAll<HTMLButtonElement>('[data-ir]');
+  function poner(l: string) {
+    document.documentElement.dataset.lang = l;
+    document.documentElement.lang = l;
+    botones.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.ir === l)));
+    try { localStorage.setItem('idioma', l); } catch {}
+  }
+  botones.forEach((b) => b.addEventListener('click', () => poner(b.dataset.ir!)));
+  try { if (localStorage.getItem('idioma') === 'en') poner('en'); } catch {}
+
+  const themeButton = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+  themeButton?.addEventListener('click', () => {
+    const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem('tema-portfolio', next); } catch {}
+  });
+
+  const canvas = document.querySelector<HTMLCanvasElement>('#relieve');
+  const ctx = canvas?.getContext('2d');
+  const visual = canvas?.closest<HTMLElement>('.hero-visual');
+  const counter = document.querySelector<HTMLElement>('[data-step-counter]');
+  const description = document.querySelector<HTMLElement>('[data-step-description]');
+  if (canvas && ctx && visual && counter && description) {
+    const steps = [
+      { title: ['Regresión lineal', 'Linear regression'], detail: ['Encuentra una tendencia entre variables continuas y muestra el error de cada predicción.', 'Finds a trend between continuous variables and shows each prediction error.'], formula: 'ŷ = β₀ + β₁x' },
+      { title: ['Regresión logística · sigmoide', 'Logistic regression · sigmoid'], detail: ['La función sigmoide convierte una combinación de señales en una probabilidad de clase.', 'The sigmoid function turns combined signals into a class probability.'], formula: 'σ(z) = 1 / (1 + e⁻ᶻ)' },
+      { title: ['K-means · clustering', 'K-means · clustering'], detail: ['Agrupa observaciones cercanas sin que nadie le dé etiquetas de antemano.', 'Groups nearby observations without needing preassigned labels.'], formula: 'argmin Σᵢ ||xᵢ − μₖ||²' },
+      { title: ['PCA · reducción de dimensiones', 'PCA · dimensionality reduction'], detail: ['Proyecta muchas variables en pocos ejes que conservan la mayor variación.', 'Projects many features onto fewer axes that preserve the most variance.'], formula: 'z = Wᵀ(x − μ)' },
+      { title: ['Árboles y boosting', 'Trees and boosting'], detail: ['Combina árboles de decisión para capturar patrones que una regla simple no alcanza.', 'Combines decision trees to capture patterns a simple rule misses.'], formula: 'ŷ = Σₜ η fₜ(x)' },
+      { title: ['SVM · margen de separación', 'SVM · maximum margin'], detail: ['Busca una frontera que separe dos clases dejando el mayor margen posible.', 'Finds a boundary that separates two classes with the widest possible margin.'], formula: 'min ½||w||² + CΣξᵢ' },
+      { title: ['Red neuronal', 'Neural network'], detail: ['Capas de neuronas aprenden representaciones cada vez más útiles para predecir.', 'Layers of neurons learn increasingly useful representations for prediction.'], formula: 'h = σ(Wx + b)' },
+      { title: ['CNN · convoluciones', 'CNN · convolutions'], detail: ['Filtros recorren una imagen y detectan patrones locales, como bordes y formas.', 'Filters scan an image and detect local patterns such as edges and shapes.'], formula: 'mapa = filtro * imagen' },
+      { title: ['Transformer · LLM', 'Transformer · LLM'], detail: ['La atención pondera las palabras del contexto y el modelo estima qué token seguiría.', 'Attention weighs the words in context as the model estimates the next token.'], formula: 'Attention(Q,K,V) = softmax(QKᵀ/√d)V' },
+    ];
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let active = 0;
+    const language = () => document.documentElement.dataset.lang === 'en' ? 1 : 0;
+    const palette = () => {
+      const style = getComputedStyle(document.documentElement);
+      return {
+        muted: style.getPropertyValue('--suave').trim(),
+        line: style.getPropertyValue('--linea').trim(),
+        accent: style.getPropertyValue('--acento').trim(),
+        second: style.getPropertyValue('--acento-2').trim(),
+        panel: style.getPropertyValue('--panel').trim(),
+        ink: style.getPropertyValue('--tinta').trim(),
+      };
+    };
+    function draw() {
+      const width = canvas.clientWidth, height = canvas.clientHeight;
+      if (!width || !height) return;
+      const scale = devicePixelRatio || 1;
+      if (canvas.width !== Math.round(width * scale) || canvas.height !== Math.round(height * scale)) {
+        canvas.width = Math.round(width * scale);
+        canvas.height = Math.round(height * scale);
+      }
+      ctx!.setTransform(scale, 0, 0, scale, 0, 0);
+      ctx!.clearRect(0, 0, width, height);
+      const colors = palette();
+      const step = steps[active];
+      ctx!.textAlign = 'center';
+      ctx!.fillStyle = colors.ink;
+      let formulaSize = Math.max(11, Math.min(18, width * .032));
+      ctx!.font = `500 ${formulaSize}px "DM Mono", monospace`;
+      while (ctx!.measureText(step.formula).width > width * .9 && formulaSize > 11) {
+        formulaSize -= 1;
+        ctx!.font = `500 ${formulaSize}px "DM Mono", monospace`;
+      }
+      ctx!.fillText(step.formula, width / 2, height * .2);
+
+      if (active === 0) {
+        const left = width * .16, right = width * .87, top = height * .34, bottom = height * .8;
+        ctx!.strokeStyle = colors.line;
+        ctx!.lineWidth = 1;
+        ctx!.beginPath();
+        ctx!.moveTo(left, top);
+        ctx!.lineTo(left, bottom);
+        ctx!.lineTo(right, bottom);
+        ctx!.stroke();
+        ctx!.strokeStyle = colors.accent;
+        ctx!.lineWidth = 2;
+        ctx!.beginPath();
+        ctx!.moveTo(left + 8, bottom - 10);
+        ctx!.lineTo(right - 8, top + 8);
+        ctx!.stroke();
+        const points = [[.08,.82],[.17,.72],[.27,.73],[.36,.62],[.46,.65],[.54,.48],[.64,.52],[.73,.41],[.84,.39],[.94,.26]];
+        ctx!.strokeStyle = colors.second;
+        ctx!.lineWidth = 1;
+        ctx!.setLineDash([2, 4]);
+        points.forEach(([x, y]) => {
+          const px = left + x * (right - left);
+          const py = top + y * (bottom - top);
+          const fitY = bottom - 10 + (top + 8 - (bottom - 10)) * x;
+          ctx!.beginPath();
+          ctx!.moveTo(px, py);
+          ctx!.lineTo(px, fitY);
+          ctx!.stroke();
+        });
+        ctx!.setLineDash([]);
+        points.forEach(([x, y], i) => {
+          ctx!.fillStyle = i % 3 === 0 ? colors.accent : colors.second;
+          ctx!.beginPath();
+          ctx!.arc(left + x * (right - left), top + y * (bottom - top), 3.5, 0, Math.PI * 2);
+          ctx!.fill();
+        });
+        ctx!.font = '11px "DM Mono", monospace';
+        ctx!.fillStyle = colors.muted;
+        ctx!.fillText('x', right, bottom + 20);
+        ctx!.fillText('ŷ', left - 12, top - 4);
+        return;
+      }
+
+      const left = width * .13, right = width * .87, top = height * .36, bottom = height * .77;
+      const drawAxes = () => {
+        ctx!.strokeStyle = colors.line;
+        ctx!.lineWidth = 1;
+        ctx!.beginPath();
+        ctx!.moveTo(left, top);
+        ctx!.lineTo(left, bottom);
+        ctx!.lineTo(right, bottom);
+        ctx!.stroke();
+      };
+      const dot = (x: number, y: number, color: string, radius = 3.5) => {
+        ctx!.fillStyle = color;
+        ctx!.beginPath();
+        ctx!.arc(x, y, radius, 0, Math.PI * 2);
+        ctx!.fill();
+      };
+      const label = (text: string, x: number, y: number) => {
+        ctx!.font = '10px "DM Mono", monospace';
+        ctx!.fillStyle = colors.muted;
+        ctx!.textAlign = 'center';
+        ctx!.fillText(text, x, y);
+      };
+      const point = (x: number, y: number) => ({ x: left + x * (right - left), y: top + y * (bottom - top) });
+
+      if (active === 1) {
+        drawAxes();
+        const mid = (left + right) / 2;
+        ctx!.strokeStyle = colors.line;
+        ctx!.setLineDash([3, 5]);
+        ctx!.beginPath();
+        ctx!.moveTo(mid, top);
+        ctx!.lineTo(mid, bottom);
+        ctx!.stroke();
+        ctx!.setLineDash([]);
+        ctx!.strokeStyle = colors.accent;
+        ctx!.lineWidth = 2.5;
+        ctx!.beginPath();
+        for (let i = 0; i <= 80; i++) {
+          const x = i / 80;
+          const y = 1 / (1 + Math.exp(-12 * (x - .5)));
+          const px = left + x * (right - left);
+          const py = bottom - y * (bottom - top);
+          if (i === 0) ctx!.moveTo(px, py); else ctx!.lineTo(px, py);
+        }
+        ctx!.stroke();
+        [[.13,.83],[.24,.72],[.34,.9],[.66,.14],[.77,.27],[.88,.08]].forEach(([x, y], i) => {
+          const p = point(x, y);
+          dot(p.x, p.y, i < 3 ? colors.second : colors.accent, 4);
+        });
+        label('0', left - 12, bottom + 4);
+        label('1', left - 12, top + 5);
+        label('P(clase)', right - 28, top - 8);
+        return;
+      }
+
+      if (active === 2) {
+        const grupos = [
+          { centro: [.24,.35], puntos: [[.08,.22],[.17,.4],[.29,.17],[.36,.4],[.24,.52]], color: colors.second },
+          { centro: [.53,.69], puntos: [[.4,.62],[.49,.8],[.58,.65],[.66,.76],[.55,.55]], color: colors.accent },
+          { centro: [.79,.33], puntos: [[.7,.2],[.76,.42],[.83,.17],[.91,.37],[.86,.51]], color: colors.muted },
+        ];
+        grupos.forEach(({ centro, puntos: muestras, color }) => {
+          const c = point(centro[0], centro[1]);
+          ctx!.globalAlpha = .14;
+          ctx!.fillStyle = color;
+          ctx!.beginPath();
+          ctx!.arc(c.x, c.y, width * .085, 0, Math.PI * 2);
+          ctx!.fill();
+          ctx!.globalAlpha = 1;
+          muestras.forEach(([x, y]) => { const p = point(x, y); dot(p.x, p.y, color, 3.5); });
+          ctx!.strokeStyle = color;
+          ctx!.lineWidth = 2;
+          ctx!.beginPath();
+          ctx!.arc(c.x, c.y, 8, 0, Math.PI * 2);
+          ctx!.stroke();
+          ctx!.beginPath();
+          ctx!.moveTo(c.x - 5, c.y); ctx!.lineTo(c.x + 5, c.y);
+          ctx!.moveTo(c.x, c.y - 5); ctx!.lineTo(c.x, c.y + 5);
+          ctx!.stroke();
+        });
+        label('K = 3', width / 2, bottom + 25);
+        return;
+      }
+
+      if (active === 3) {
+        drawAxes();
+        const nube = [[.1,.74],[.18,.69],[.26,.62],[.32,.68],[.4,.55],[.46,.57],[.52,.47],[.62,.49],[.68,.37],[.76,.42],[.83,.28],[.91,.32]];
+        nube.forEach(([x, y]) => { const p = point(x, y); dot(p.x, p.y, colors.second, 3); });
+        const origen = point(.12, .78), fin = point(.9, .18), otro = point(.83, .91);
+        ctx!.strokeStyle = colors.accent;
+        ctx!.lineWidth = 2;
+        ctx!.beginPath(); ctx!.moveTo(origen.x, origen.y); ctx!.lineTo(fin.x, fin.y); ctx!.stroke();
+        ctx!.strokeStyle = colors.muted;
+        ctx!.setLineDash([3, 5]);
+        ctx!.beginPath(); ctx!.moveTo(origen.x, origen.y); ctx!.lineTo(otro.x, otro.y); ctx!.stroke();
+        ctx!.setLineDash([]);
+        label('PC1', fin.x - 10, fin.y - 8);
+        label('PC2', otro.x, otro.y + 14);
+        return;
+      }
+
+      if (active === 4) {
+        const levels = [
+          [{x:.5,y:.39,t:'x₁ < c'}],
+          [{x:.3,y:.58,t:'x₂ < c'},{x:.7,y:.58,t:'x₃ < c'}],
+          [{x:.17,y:.78,t:'A'},{x:.39,y:.78,t:'B'},{x:.61,y:.78,t:'C'},{x:.83,y:.78,t:'D'}],
+        ];
+        ctx!.strokeStyle = colors.line;
+        ctx!.lineWidth = 1.5;
+        levels[0].forEach((a) => levels[1].forEach((b) => { ctx!.beginPath(); ctx!.moveTo(a.x*width,a.y*height); ctx!.lineTo(b.x*width,b.y*height); ctx!.stroke(); }));
+        levels[1].forEach((a, i) => levels[2].slice(i*2, i*2+2).forEach((b) => { ctx!.beginPath(); ctx!.moveTo(a.x*width,a.y*height); ctx!.lineTo(b.x*width,b.y*height); ctx!.stroke(); }));
+        levels.forEach((level, i) => level.forEach((node) => {
+          const x=node.x*width, y=node.y*height;
+          ctx!.fillStyle=colors.panel; ctx!.strokeStyle=i===2?colors.accent:colors.second; ctx!.lineWidth=1.5;
+          ctx!.beginPath(); ctx!.arc(x,y,15,0,Math.PI*2); ctx!.fill(); ctx!.stroke();
+          label(node.t,x,y+3);
+        }));
+        return;
+      }
+
+      if (active === 5) {
+        drawAxes();
+        const boundary = (x: number, offset: number) => top + (bottom - top) * (.82 - .68 * x + offset);
+        [-.12,0,.12].forEach((offset, i) => {
+          ctx!.strokeStyle = i === 1 ? colors.accent : colors.line;
+          ctx!.lineWidth = i === 1 ? 2 : 1;
+          ctx!.setLineDash(i === 1 ? [] : [4,5]);
+          ctx!.beginPath();
+          ctx!.moveTo(left, boundary(0,offset));
+          ctx!.lineTo(right, boundary(1,offset));
+          ctx!.stroke();
+        });
+        ctx!.setLineDash([]);
+        [[.18,.78],[.3,.65],[.43,.59],[.65,.3],[.77,.22],[.88,.13]].forEach(([x,y],i) => {
+          const p=point(x,y); dot(p.x,p.y,i<3?colors.second:colors.accent,4);
+          if (i===2 || i===3) { ctx!.strokeStyle=colors.ink; ctx!.lineWidth=1; ctx!.beginPath(); ctx!.arc(p.x,p.y,7,0,Math.PI*2); ctx!.stroke(); }
+        });
+        return;
+      }
+
+      if (active === 7) {
+        const cell = Math.min(width * .038, height * .075);
+        const imageX = width * .12, mapX = width * .48, y0 = height * .4;
+        for (let row=0; row<6; row++) for (let col=0; col<6; col++) {
+          ctx!.fillStyle = (row*3+col*5)%4===0 ? colors.accent : colors.line;
+          ctx!.globalAlpha = (row+col)%3===0 ? .9 : .45;
+          ctx!.fillRect(imageX+col*cell,y0+row*cell,cell-1,cell-1);
+        }
+        ctx!.globalAlpha=1;
+        ctx!.strokeStyle=colors.accent; ctx!.lineWidth=2;
+        ctx!.strokeRect(imageX+cell,y0+cell,cell*3,cell*3);
+        for(let row=0;row<4;row++) for(let col=0;col<4;col++) {
+          ctx!.fillStyle=(row+col)%2===0?colors.second:colors.line;
+          ctx!.globalAlpha=.45+((row*col)%3)*.15;
+          ctx!.fillRect(mapX+col*cell,y0+cell+row*cell,cell-1,cell-1);
+        }
+        ctx!.globalAlpha=1;
+        ctx!.strokeStyle=colors.muted; ctx!.lineWidth=1.5;
+        [[imageX+cell*7,y0+cell*3,mapX-cell*2,y0+cell*3],[mapX+cell*5,y0+cell*3,width*.78,y0+cell*3]].forEach(([x1,y1,x2,y2]) => {
+          ctx!.beginPath();ctx!.moveTo(x1,y1);ctx!.lineTo(x2,y2);ctx!.stroke();
+        });
+        [0,1,2].forEach((i) => {
+          const y=height*(.45+i*.12);
+          ctx!.fillStyle=i===1?colors.accent:colors.second;
+          ctx!.fillRect(width*.83,y,width*.09,height*.045);
+        });
+        label('IMAGEN',imageX+cell*3,y0+cell*6+18);
+        label('FILTRO',mapX+cell*2,y0+cell*5+18);
+        label('CLASE',width*.875,height*.83);
+        return;
+      }
+
+      if (active === 8) {
+        const english = language() === 1;
+        const tokens = english ? ['The', 'model', 'predicts', 'the'] : ['El', 'modelo', 'calcula', 'la'];
+        const weights = [0.14, 0.22, 0.27, 0.37];
+        const gap = Math.min(width * .025, 14);
+        const tokenWidth = Math.min(100, (width * .84 - gap * 3) / tokens.length);
+        const rowWidth = tokenWidth * tokens.length + gap * (tokens.length - 1);
+        const startX = (width - rowWidth) / 2;
+        const tokenY = height * .44;
+        const tokenHeight = Math.min(34, height * .12);
+        const centerX = (index: number) => startX + index * (tokenWidth + gap) + tokenWidth / 2;
+
+        label(english ? 'CONTEXT' : 'CONTEXTO', width / 2, tokenY - 14);
+        tokens.forEach((token, index) => {
+          const x = startX + index * (tokenWidth + gap);
+          ctx!.fillStyle = colors.panel;
+          ctx!.strokeStyle = index === tokens.length - 1 ? colors.accent : colors.line;
+          ctx!.lineWidth = index === tokens.length - 1 ? 1.5 : 1;
+          ctx!.fillRect(x, tokenY, tokenWidth, tokenHeight);
+          ctx!.strokeRect(x, tokenY, tokenWidth, tokenHeight);
+          ctx!.font = '10px "DM Mono", monospace';
+          ctx!.fillStyle = colors.ink;
+          ctx!.textAlign = 'center';
+          ctx!.fillText(token, centerX(index), tokenY + tokenHeight / 2 + 3);
+          if (index < tokens.length - 1) {
+            const arrowY = tokenY + tokenHeight / 2;
+            ctx!.strokeStyle = colors.muted;
+            ctx!.lineWidth = 1;
+            ctx!.beginPath();
+            ctx!.moveTo(x + tokenWidth + 2, arrowY);
+            ctx!.lineTo(x + tokenWidth + gap - 3, arrowY);
+            ctx!.moveTo(x + tokenWidth + gap - 6, arrowY - 3);
+            ctx!.lineTo(x + tokenWidth + gap - 3, arrowY);
+            ctx!.lineTo(x + tokenWidth + gap - 6, arrowY + 3);
+            ctx!.stroke();
+          }
+        });
+
+        label(english ? 'ATTENTION · EXAMPLE' : 'EJEMPLO · ATENCIÓN', width / 2, height * .62);
+        const barY = height * .67;
+        const barHeight = Math.max(5, height * .022);
+        weights.forEach((weight, index) => {
+          const x = startX + index * (tokenWidth + gap);
+          ctx!.fillStyle = colors.line;
+          ctx!.fillRect(x, barY, tokenWidth, barHeight);
+          ctx!.fillStyle = index === weights.length - 1 ? colors.accent : colors.second;
+          ctx!.fillRect(x, barY, tokenWidth * weight, barHeight);
+          ctx!.font = '9px "DM Mono", monospace';
+          ctx!.fillStyle = colors.muted;
+          ctx!.textAlign = 'center';
+          ctx!.fillText(`${Math.round(weight * 100)}%`, centerX(index), barY + barHeight + 13);
+        });
+
+        const arrowStart = height * .78;
+        const arrowEnd = height * .82;
+        ctx!.strokeStyle = colors.accent;
+        ctx!.lineWidth = 1.5;
+        ctx!.beginPath();
+        ctx!.moveTo(width / 2, arrowStart);
+        ctx!.lineTo(width / 2, arrowEnd);
+        ctx!.moveTo(width / 2 - 4, arrowEnd - 4);
+        ctx!.lineTo(width / 2, arrowEnd);
+        ctx!.lineTo(width / 2 + 4, arrowEnd - 4);
+        ctx!.stroke();
+        label(english ? 'NEXT TOKEN' : 'SIGUIENTE TOKEN', width / 2, height * .86);
+
+        const prediction = english ? 'answer' : 'respuesta';
+        const predictionWidth = Math.min(110, width * .32);
+        const predictionHeight = Math.min(28, height * .1);
+        const predictionX = (width - predictionWidth) / 2;
+        const predictionY = height * .89;
+        ctx!.fillStyle = colors.panel;
+        ctx!.strokeStyle = colors.accent;
+        ctx!.lineWidth = 1.5;
+        ctx!.fillRect(predictionX, predictionY, predictionWidth, predictionHeight);
+        ctx!.strokeRect(predictionX, predictionY, predictionWidth, predictionHeight);
+        ctx!.font = '11px "DM Mono", monospace';
+        ctx!.fillStyle = colors.ink;
+        ctx!.textAlign = 'center';
+        ctx!.fillText(prediction, width / 2, predictionY + predictionHeight / 2 + 4);
+        return;
+      }
+
+      const layers = active === 6 ? [3, 5, 4, 1] : [];
+      const positions = layers.map((count, layer) => Array.from({ length: count }, (_, index) => ({
+        x: left + (right - left) * layer / (layers.length - 1),
+        y: count === 1 ? (top + bottom) / 2 : top + (bottom - top) * index / (count - 1),
+      })));
+      ctx!.lineWidth = 1;
+      positions.slice(0, -1).forEach((layer, i) => layer.forEach((from) => positions[i + 1].forEach((to) => {
+        ctx!.globalAlpha = .48;
+        ctx!.strokeStyle = i === positions.length - 2 ? colors.accent : colors.line;
+        ctx!.beginPath();
+        ctx!.moveTo(from.x, from.y);
+        ctx!.lineTo(to.x, to.y);
+        ctx!.stroke();
+      })));
+      ctx!.globalAlpha = 1;
+      positions.forEach((layer, i) => layer.forEach(({ x, y }) => {
+        ctx!.fillStyle = colors.panel;
+        ctx!.strokeStyle = i === 0 || i === positions.length - 1 ? colors.accent : colors.second;
+        ctx!.lineWidth = 1.5;
+        ctx!.beginPath();
+        ctx!.arc(x, y, 7, 0, Math.PI * 2);
+        ctx!.fill();
+        ctx!.stroke();
+        ctx!.fillStyle = i === 0 ? colors.muted : colors.accent;
+        ctx!.beginPath();
+        ctx!.arc(x, y, 2, 0, Math.PI * 2);
+        ctx!.fill();
+      }));
+      const labels = language() === 1 ? ['FEATURES', 'LAYERS', 'PREDICTION'] : ['VARIABLES', 'CAPAS', 'PREDICCIÓN'];
+      positions.forEach((layer, i) => {
+        const label = i === 0 ? labels[0] : i === positions.length - 1 ? labels[2] : labels[1];
+        ctx!.font = '10px "DM Mono", monospace';
+        ctx!.fillStyle = colors.muted;
+        ctx!.fillText(label, layer[0].x, bottom + 25);
+      });
+    }
+    function updateText() {
+      const lang = language();
+      counter.textContent = `${String(active + 1).padStart(2, '0')} / ${String(steps.length).padStart(2, '0')} · ${steps[active].title[lang]}`;
+      description.textContent = steps[active].detail[lang];
+      draw();
+    }
+    let timer = 0;
+    let visible = false;
+    const interval = 5200;
+    function schedule() {
+      window.clearTimeout(timer);
+      if (visible && !document.hidden && !reduced) timer = window.setTimeout(transition, interval);
+    }
+    function transition() {
+      visual.classList.add('cambiando');
+      timer = window.setTimeout(() => {
+        if (!visible || document.hidden) {
+          visual.classList.remove('cambiando');
+          schedule();
+          return;
+        }
+        active = (active + 1) % steps.length;
+        updateText();
+        requestAnimationFrame(() => visual.classList.remove('cambiando'));
+        schedule();
+      }, 320);
+    }
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      schedule();
+    }).observe(visual);
+    document.addEventListener('visibilitychange', schedule);
+    const languageObserver = new MutationObserver(updateText);
+    languageObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-lang', 'data-theme'] });
+    addEventListener('resize', draw, { passive: true });
+    updateText();
+  }
+</script>
+<style>
+  .hero-shell { position: relative; min-height: 100svh; display: flex; flex-direction: column; border-bottom: 1px solid var(--linea); overflow: hidden; }
+  .hero-shell::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 80% 42%, color-mix(in srgb, var(--acento-2) 7%, transparent), transparent 48%); }
+  .topbar { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; min-height: 76px; border-bottom: 1px solid var(--linea); }
+  .wordmark { font: 800 1.35rem var(--display); letter-spacing: -.1em; text-decoration: none; white-space: nowrap; }
+  .wordmark span { color: var(--acento); }
+  .nav-links { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 1.35rem; }
+  .nav-links a, .text-link { color: var(--suave); text-decoration: none; font-size: .85rem; transition: color .2s; }
+  .nav-links a:hover, .text-link:hover { color: var(--acento); }
+  .controls { display: flex; align-items: center; gap: .65rem; }
+  .idioma { display: flex; border: 1px solid var(--linea); padding: 3px; gap: 2px; }
+  .idioma button, .theme-toggle { font: 500 .7rem var(--mono); letter-spacing: .04em; border: 0; background: transparent; color: var(--suave); padding: .45rem .55rem; cursor: pointer; }
+  .idioma button[aria-pressed='true'] { background: var(--panel-2); color: var(--tinta); }
+  .theme-toggle { display: inline-flex; align-items: center; gap: .4rem; border: 1px solid var(--linea); }
+  .theme-symbol { font-size: 1rem; color: var(--acento); }
+  .hero-content { position: relative; z-index: 1; flex: 1; display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: clamp(2rem, 6vw, 6rem); padding-block: clamp(4rem, 10vh, 8rem) 3rem; }
+  .hero-copy { max-width: 48rem; }
+  .eyebrow { display: flex; align-items: center; gap: .65rem; }
+  .status-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--acento); box-shadow: 0 0 12px var(--acento); }
+  h1 { margin-top: 1.5rem; font-size: clamp(3rem, 7.3vw, 6.9rem); font-weight: 700; letter-spacing: -.085em; line-height: .98; }
+  h1 span { color: var(--suave); }
+  .intro-row { margin-top: 2.2rem; padding-top: 1.4rem; border-top: 1px solid var(--linea); display: flex; align-items: flex-end; gap: 2rem; justify-content: space-between; }
+  .intro { max-width: 35ch; color: var(--suave); font-size: clamp(1.05rem, 1.6vw, 1.25rem); line-height: 1.55; }
+  .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 1.1rem; white-space: nowrap; }
+  .text-link { font-weight: 600; }
+  .hero-visual { align-self: center; min-width: 0; border: 1px solid var(--linea); background: var(--panel); }
+  .visual-head, .visual-foot { display: flex; justify-content: space-between; align-items: center; padding: .85rem 1rem; }
+  .visual-head { border-bottom: 1px solid var(--linea); }
+  .visual-head .eyebrow { font-size: .65rem; }
+  .live { font: 500 .65rem var(--mono); color: var(--suave); letter-spacing: .04em; }
+  canvas { display: block; width: 100%; height: clamp(15rem, 30vw, 19rem); transition: opacity .32s ease, transform .32s ease; }
+  .hero-visual.cambiando canvas { opacity: .12; transform: translateY(4px) scale(.99); }
+  .visual-foot { align-items: center; gap: 1rem; border-top: 1px solid var(--linea); }
+  .step-description { max-width: 42ch; color: var(--suave); font-size: .82rem; line-height: 1.45; transition: opacity .32s ease, transform .32s ease; }
+  .hero-visual.cambiando .step-description, .hero-visual.cambiando .live { opacity: .2; transform: translateY(3px); }
+  .live { transition: opacity .32s ease, transform .32s ease; }
+  .hero-bottom { position: relative; z-index: 1; display: flex; align-items: center; gap: .8rem; padding-block: 1.2rem; font: 500 .65rem var(--mono); color: var(--suave); letter-spacing: .08em; text-transform: uppercase; }
+  .scroll-mark { color: var(--acento); font-size: 1.1rem; }
+  .hero-bottom-line { height: 1px; flex: 1; background: var(--linea); }
+  @media (max-width: 1000px) { .topbar { flex-wrap: wrap; padding-block: .8rem; } .nav-links { order: 3; width: 100%; justify-content: flex-start; padding-bottom: .5rem; } .hero-content { grid-template-columns: 1fr; gap: 3rem; } .hero-visual { width: 100%; } h1 { font-size: clamp(3.2rem, 10vw, 6rem); } .intro-row { max-width: 48rem; } }
+  @media (max-width: 600px) { .topbar { gap: .7rem; } .theme-label { display: none; } .nav-links { gap: .65rem 1rem; } .nav-links a { font-size: .78rem; } .hero-content { padding-block: 3.5rem 2rem; } h1 { font-size: clamp(2.7rem, 13vw, 4.5rem); } .intro-row { display: block; } .hero-actions { margin-top: 1.5rem; } .visual-foot { align-items: flex-start; flex-direction: column; } }
+</style>

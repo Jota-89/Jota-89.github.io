@@ -1,0 +1,22 @@
+---
+import T from './T.astro';
+const v = [
+  [['Menor costo', 'Lower cost'], ['Contratar desde Costa Rica suele costar menos que contratar el mismo perfil en Estados Unidos, y se paga por el proyecto o las horas que ocupe.', 'Hiring from Costa Rica usually costs less than hiring the same profile in the United States, and you pay for the project or hours you need.']],
+  [['Mismo horario', 'Same hours'], ['Costa Rica está en UTC-6: como máximo 2 horas de diferencia con cualquier zona de Estados Unidos continental. Podemos reunirnos dentro de su horario laboral.', 'Costa Rica is on UTC-6: at most 2 hours from any time zone in the continental United States. We can meet during your working hours.']],
+  [['Comunicación directa', 'Direct communication'], ['Trabajo en inglés (C1) y en español, y usted habla directamente con quien construye la solución.', 'I work in English (C1) and Spanish, and you talk directly to the person building the solution.']],
+  [['Experiencia con equipos de fuera', 'Used to global teams'], ['6 años en Amazon trabajando con equipos de otros países, además de proyectos en fintech y e-commerce.', '6 years at Amazon working with teams in other countries, plus fintech and e-commerce projects.']],
+];
+---
+<section id="nearshore" class="ancho aparece">
+  <h2><T es="Talento nearshore desde Costa Rica" en="Nearshore talent from Costa Rica" /></h2>
+  <p class="intro"><T es="Si su empresa está fuera del país, puede sumar un ingeniero de datos e IA que trabaja a su mismo ritmo." en="If your company is abroad, you can add a data and AI engineer who works at your pace." /></p>
+  <div class="ventajas">{v.map(([n, d]) => <div><h3><T es={n[0]} en={n[1]} /></h3><p><T es={d[0]} en={d[1]} /></p></div>)}</div>
+</section>
+<style>
+  .intro { font-size: 1.25rem; max-width: 44ch; margin-bottom: 2.5rem; }
+  .ventajas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 27rem), 1fr)); gap: 0 3rem; }
+  .ventajas div { border-top: 2px solid var(--linea); padding-block: 1.25rem 1.75rem; }
+  h3 { color: var(--sol); margin-bottom: .5rem; font-size: 1.2rem; }
+  p { color: var(--suave); }
+  .intro { color: var(--tinta); }
+</style>

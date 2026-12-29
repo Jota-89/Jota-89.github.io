@@ -1,0 +1,7 @@
+---
+const { tipo } = Astro.props;
+---
+<canvas data-viz={tipo} aria-hidden="true"></canvas>
+<style>
+  canvas { display: block; width: 100%; height: 14rem; margin-bottom: 1.25rem; border-radius: 1rem; background: radial-gradient(120% 100% at 50% 0%, var(--panel-2), var(--panel) 75%); border: 1px solid var(--linea); touch-action: pan-y; cursor: crosshair; }
+</style>

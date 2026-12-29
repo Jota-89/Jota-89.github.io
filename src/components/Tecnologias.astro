@@ -1,0 +1,27 @@
+---
+import T from './T.astro';
+const lenguajes = ['Python', 'SQL', 'R'];
+const grupos = [
+  [['IA y agentes', 'AI and agents'], ['Claude API', 'OpenAI API', 'Amazon Bedrock', 'Grok API', 'Ollama', 'MCP', 'Tool use', 'RAG', 'LangGraph', 'n8n', 'Claude Code', 'GitHub Copilot']],
+  [['Machine learning', 'Machine learning'], ['scikit-learn', 'PyTorch', 'TensorFlow', 'Keras', 'Pandas', 'NumPy', 'OpenCV', 'Pydantic']],
+  [['Plataformas y datos', 'Platforms and data'], ['Databricks', 'Snowflake', 'PySpark', 'Airflow', 'AWS Glue', 'Redshift', 'RDS', 'PostgreSQL', 'MySQL']],
+  [['Nube', 'Cloud'], ['AWS', 'Azure', 'GCP', 'SageMaker', 'Lambda', 'Step Functions', 'ECS', 'Fargate', 'S3', 'Cloud Run']],
+  [['DevOps', 'DevOps'], ['Docker', 'Git', 'CI/CD', 'CloudFormation', 'Linux', 'NGINX', 'Grafana']],
+  [['BI e integraciones', 'BI and integrations'], ['Power BI', 'Tableau', 'Looker Studio', 'Streamlit', 'HubSpot', 'WooCommerce', 'REST APIs']],
+];
+---
+<section id="tecnologias" class="ancho aparece">
+  <h2><T es="Tecnologías" en="Technologies" /></h2>
+  <h3><T es="Lenguajes" en="Languages" /></h3>
+  <ul class="lenguajes">{lenguajes.map((l) => <li>{l}</li>)}</ul>
+  <div class="grupos">{grupos.map(([n, l]) => <div><h3><T es={n[0]} en={n[1]} /></h3><ul>{l.map((t) => <li>{t}</li>)}</ul></div>)}</div>
+</section>
+<style>
+  h3 { color: var(--suave); margin-bottom: .9rem; }
+  ul { display: flex; flex-wrap: wrap; gap: .6rem; }
+  li { border: 1px solid var(--linea); background: var(--panel); border-radius: 999px; padding: .4rem 1rem; transition: transform .2s, border-color .2s; }
+  li:hover { transform: translateY(-3px); border-color: var(--sol); }
+  .lenguajes { margin-bottom: 3rem; gap: 1rem; }
+  .lenguajes li { font: 700 clamp(1.4rem, 4vw, 2.4rem) 'Unbounded Variable', sans-serif; padding: .8rem 1.8rem; color: var(--sol); }
+  .grupos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 2.25rem; }
+</style>

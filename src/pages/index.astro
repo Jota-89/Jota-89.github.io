@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Kajar from '../components/Kajar.astro';
+import Servicios from '../components/Servicios.astro';
+import Mlops from '../components/Mlops.astro';
+import Experiencia from '../components/Experiencia.astro';
+import Investigacion from '../components/Investigacion.astro';
+import Tecnologias from '../components/Tecnologias.astro';
+import Nearshore from '../components/Nearshore.astro';
+import SobreMi from '../components/SobreMi.astro';
+import Contacto from '../components/Contacto.astro';
+---
+<Base>
+  <Hero />
+  <main><SobreMi /><Servicios /><Kajar /><Mlops /><Experiencia /><Investigacion /><Tecnologias /><Nearshore /></main>
+  <Contacto />
+  <script>
+    const o = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && e.target.classList.add('visto')), { threshold: .08 });
+    document.querySelectorAll('.aparece').forEach((el) => o.observe(el));
+  </script>
+</Base>

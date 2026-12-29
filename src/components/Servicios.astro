@@ -1,0 +1,99 @@
+---
+import T from './T.astro';
+const servicios = [
+  {
+    nombre: ['Agentes de IA para tareas específicas', 'AI agents for focused tasks'],
+    descripcion: ['Asistentes para tareas concretas, como atender por WhatsApp, actualizar el CRM o clasificar leads, con entrega a una persona cuando hace falta.', 'Assistants for focused tasks, such as WhatsApp support, CRM updates or lead qualification, with human handoff when needed.'],
+    herramientas: 'Claude, OpenAI, Bedrock, MCP, RAG, LangGraph, n8n',
+    enlace: '#caso-agentes-whatsapp',
+    accion: ['Ver ejemplo', 'See example'],
+  },
+  {
+    nombre: ['Machine learning', 'Machine learning'],
+    descripcion: ['Modelos de crédito, riesgo, segmentación, precios y frecuencia de compra.', 'Models for credit, risk, customer segments, pricing and purchase frequency.'],
+    herramientas: 'Python, scikit-learn, PyTorch, TensorFlow, R',
+    enlace: '#casos-modelos',
+    accion: ['Ver proyectos', 'See projects'],
+  },
+  {
+    nombre: ['MLOps', 'MLOps'],
+    descripcion: ['Entrenamiento, pruebas y despliegues automatizados para mantener los modelos en producción.', 'Automated training, testing and deployment to keep models in production.'],
+    herramientas: 'SageMaker, Lambda, Step Functions, Docker, CI/CD',
+    enlace: '#mlops',
+    accion: ['Ver el ciclo', 'See the workflow'],
+  },
+  {
+    nombre: ['Ingeniería de datos', 'Data engineering'],
+    descripcion: ['Pipelines ETL/ELT que consolidan datos de varias fuentes en una sola base limpia y lista para análisis.', 'ETL/ELT pipelines that consolidate data from multiple sources into one clean, analysis-ready store.'],
+    herramientas: 'SQL, Airflow, Glue, Redshift, Snowflake, Databricks',
+    enlace: '#caso-sincronizacion',
+    accion: ['Ver ejemplo', 'See example'],
+  },
+  {
+    nombre: ['Automatización de procesos', 'Process automation'],
+    descripcion: ['Flujos que conectan sus herramientas, ejecutan tareas repetitivas y notifican al equipo sin pasos manuales.', 'Workflows that connect your tools, handle repetitive tasks and notify your team without manual steps.'],
+    herramientas: 'n8n, Lambda, Step Functions, APIs, Airflow',
+    enlace: '#caso-sincronizacion',
+    accion: ['Ver ejemplo', 'See example'],
+  },
+  {
+    nombre: ['Análisis y BI', 'Analytics and BI'],
+    descripcion: ['Análisis, tableros e informes automáticos para entender cómo va el negocio.', 'Analysis, dashboards and automated reports to understand business performance.'],
+    herramientas: 'Power BI, Tableau, Looker Studio, Streamlit',
+    enlace: '#caso-bi',
+    accion: ['Ver ejemplo', 'See example'],
+  },
+];
+---
+<section id="servicios" class="ancho aparece">
+  <h2><T es="En qué le puedo ayudar" en="How I can help" /></h2>
+  <p class="aclaracion"><T es="Una plataforma propia y servicios especializados para llevar datos e IA a producción." en="An original platform and specialist services to bring data and AI into production." /></p>
+  <a class="servicio-kajar" href="#kajar">
+    <span class="kajar-identidad"><span class="etiqueta"><T es="Producto propio · IA empresarial" en="Our platform · Enterprise AI" /></span><strong>KAJAR<span>.</span></strong></span>
+    <span class="kajar-resumen"><T es="KAJAR conecta la IA personal de cada colaborador, asistentes especializados y sistemas de la empresa. ODINE coordina el trabajo con permisos y reglas." en="KAJAR connects each employee's personal AI, specialist assistants and company systems. ODINE coordinates their work within permissions and policies." /></span>
+    <span class="kajar-cta"><T es="Conocer KAJAR" en="Explore KAJAR" /><i aria-hidden="true">↘</i></span>
+  </a>
+  <p class="servicios-label"><T es="Servicios especializados" en="Specialist services" /></p>
+  <div class="servicios-grid">
+    {servicios.map((servicio, i) => (
+      <article class="servicio">
+        <p class="numero">0{i + 1}</p>
+        <h3><T es={servicio.nombre[0]} en={servicio.nombre[1]} /></h3>
+        <p class="descripcion"><T es={servicio.descripcion[0]} en={servicio.descripcion[1]} /></p>
+        <div class="herramientas">{servicio.herramientas.split(', ').map((x) => <span>{x}</span>)}</div>
+        <a class="enlace-caso" href={servicio.enlace}>
+          <T es={servicio.accion[0]} en={servicio.accion[1]} /> <span aria-hidden="true">→</span>
+        </a>
+      </article>
+    ))}
+  </div>
+</section>
+<style>
+  .aclaracion { max-width: 52ch; color: var(--suave); margin: -1.5rem 0 2rem; }
+  .servicio-kajar { display: grid; grid-template-columns: minmax(12rem, .7fr) minmax(15rem, 1fr) auto; align-items: center; gap: 1.5rem; margin-bottom: 2rem; padding: 1.25rem 1.4rem; border: 1px solid var(--linea); border-left: 3px solid var(--acento); border-radius: .65rem; background: linear-gradient(110deg, var(--panel-2), var(--panel) 62%); text-decoration: none; transition: border-color .2s, transform .2s; }
+  .servicio-kajar:hover { border-color: var(--acento); transform: translateY(-2px); }
+  .kajar-identidad { display: flex; flex-direction: column; gap: .4rem; }
+  .kajar-identidad .etiqueta { font-size: .62rem; }
+  .kajar-identidad strong { font: 700 1.65rem/1 'Unbounded Variable', var(--display); letter-spacing: -.07em; }
+  .kajar-identidad strong span { color: var(--acento); }
+  .kajar-resumen { max-width: 48ch; color: var(--suave); font-size: .9rem; line-height: 1.5; }
+  .kajar-cta { display: inline-flex; align-items: center; gap: .6rem; color: var(--acento); font-size: .85rem; font-weight: 650; white-space: nowrap; }
+  .kajar-cta i { font-style: normal; font-size: 1.1rem; }
+  .servicios-label { margin-bottom: .8rem; color: var(--suave); font: 500 .68rem var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+  .servicios-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .9rem; }
+  .servicio { grid-column: span 2; display: flex; flex-direction: column; align-items: flex-start; min-width: 0; padding: 1.3rem; border: 1px solid var(--linea); border-radius: .75rem; background: var(--panel); }
+  .numero { color: var(--acento-2); font: 500 .7rem var(--mono); letter-spacing: .08em; }
+  h3 { margin: .45rem 0 .6rem; }
+  .descripcion { color: var(--suave); line-height: 1.5; }
+  .herramientas { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: 1rem; }
+  .herramientas span { padding: .12rem .5rem; border: 1px solid var(--linea); border-radius: 999px; color: var(--suave); font-size: .75rem; }
+  .enlace-caso { display: inline-flex; gap: .5rem; align-items: center; margin-top: auto; padding-top: 1.2rem; color: var(--acento); font-size: .85rem; font-weight: 650; text-decoration: none; }
+  .enlace-caso:hover { color: var(--tinta); }
+  @media (max-width: 48rem) {
+    .servicio-kajar { grid-template-columns: 1fr auto; gap: .8rem 1rem; }
+    .kajar-resumen { grid-column: 1 / -1; grid-row: 2; }
+    .servicios-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .servicio { grid-column: span 1; }
+  }
+  @media (max-width: 34rem) { .servicios-grid { grid-template-columns: minmax(0, 1fr); } .servicio-kajar { grid-template-columns: 1fr; } .kajar-resumen, .kajar-cta { grid-column: auto; grid-row: auto; } }
+</style>

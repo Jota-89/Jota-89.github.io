@@ -1,0 +1,209 @@
+---
+import T from './T.astro';
+import Visual from './Visual.astro';
+import Demo from './Demo.astro';
+---
+<section id="investigacion" class="ancho">
+  <h2><T es="Lo que he hecho" en="What I have done" /></h2>
+  <h3 id="casos-modelos" class="sub"><T es="En mi trabajo, para empresas" en="At work, for companies" /></h3>
+  <div class="rejilla">
+    <article id="caso-credito" class="aparece">
+      <Visual tipo="credito" />
+      <h3><T es="Crédito en tiempo real" en="Real-time credit" /></h3>
+      <p class="simple"><T es="El sistema responde al momento si se aprueba un préstamo y por cuánto." en="The system answers on the spot whether to approve a loan and for how much." /></p>
+      <p class="suave"><T es="Fintech: modelos en AWS que aprueban solicitudes y definen el límite de cada persona." en="Fintech: models on AWS that approve applications and set each person's limit." /></p>
+    </article>
+    <article id="caso-riesgo" class="aparece">
+      <Visual tipo="riesgo" />
+      <h3><T es="Riesgo y cobranza" en="Risk and collections" /></h3>
+      <p class="simple"><T es="Cada mes estima quién podría atrasarse y cómo conviene cobrarle." en="Every month it estimates who might fall behind and how best to collect." /></p>
+      <p class="suave"><T es="Fintech: modelos mensuales de riesgo, impago y canales de cobro para cinco países." en="Fintech: monthly risk, default and collection channel models for five countries." /></p>
+    </article>
+    <article id="caso-segmentacion" class="aparece">
+      <Visual tipo="segmentos" />
+      <h3><T es="Segmentación de clientes" en="Customer segmentation" /></h3>
+      <p class="simple"><T es="Agrupar a los clientes que se parecen, para tratar a cada grupo como le conviene." en="Grouping similar customers, so each group gets the treatment that fits it." /></p>
+      <p class="suave"><T es="Fintech: modelo mensual en AWS para cinco países, parte de la cadena de modelos de riesgo y cobranza." en="Fintech: a monthly model on AWS for five countries, part of the chain of risk and collection models." /></p>
+    </article>
+    <article id="caso-agentes-whatsapp" class="aparece">
+      <Visual tipo="chat" />
+      <h3><T es="Agentes por WhatsApp" en="WhatsApp agents" /></h3>
+      <p class="simple"><T es="Un asistente que contesta y le escribe a los clientes por WhatsApp." en="An assistant that replies and writes to customers on WhatsApp." /></p>
+      <p class="suave"><T es="E-commerce: agentes que reciben e inician conversaciones, actualizan el CRM y pasan casos a una persona." en="E-commerce: agents that answer and start conversations, update the CRM and hand cases to a person." /></p>
+      <Demo />
+    </article>
+    <article id="caso-frecuencia" class="aparece">
+      <Visual tipo="frecuencia" />
+      <h3><T es="Frecuencia de suscripciones" en="Subscription frequency" /></h3>
+      <p class="simple"><T es="Calcular cada cuánto le conviene a un cliente recibir su pedido." en="Working out how often a customer should receive their order." /></p>
+      <p class="suave"><T es="Modelo de dos niveles, validación agrupada por usuario, control de fuga de información e inferencia conforme." en="A two-tier model with user-grouped validation, leakage control and conformal inference." /></p>
+    </article>
+    <article id="caso-precios" class="aparece">
+      <Visual tipo="precios" />
+      <h3><T es="Inteligencia de precios" en="Pricing intelligence" /></h3>
+      <p class="simple"><T es="Ayudar a decidir a qué precio vender cada producto." en="Helping decide what price to sell each product at." /></p>
+      <p class="suave"><T es="Posición frente a la competencia, elasticidad de la demanda y rentabilidad para recomendar precios." en="Competitive position, demand elasticity and profitability to recommend prices." /></p>
+    </article>
+    <article id="caso-sincronizacion" class="aparece">
+      <Visual tipo="sync" />
+      <h3><T es="Sincronización y limpieza de datos" en="Data sync and cleanup" /></h3>
+      <p class="simple"><T es="Consolido datos de distintas fuentes y los mantengo sincronizados, limpios y sin clientes repetidos." en="I consolidate data from different sources and keep it synchronized, clean and free of duplicate customers." /></p>
+      <p class="suave"><T es="E-commerce: CRM y tienda sincronizados en tiempo real, y eliminación de contactos duplicados con NLP." en="E-commerce: CRM and store synced in real time, plus NLP-based contact deduplication." /></p>
+    </article>
+    <article id="caso-bi" class="aparece">
+      <Visual tipo="bi" />
+      <h3><T es="Análisis de datos y BI" en="Data analysis and BI" /></h3>
+      <p class="simple"><T es="Convertir los datos del negocio en reportes y gráficos que se entienden." en="Turning business data into reports and charts people can read." /></p>
+      <p class="suave"><T es="Tableros en Streamlit y Looker Studio, reportes automáticos de ventas, operaciones, inventario, contabilidad y mercadeo, y análisis por iniciativa propia." en="Dashboards in Streamlit and Looker Studio, automated reports for sales, operations, inventory, accounting and marketing, and self-initiated analysis." /></p>
+    </article>
+  </div>
+  <h3 class="sub"><T es="Fuera del trabajo" en="Outside of work" /></h3>
+  <div class="rejilla">
+    <article class="aparece">
+      <Visual tipo="exoplaneta" />
+      <h3><T es="Candidatos a exoplanetas" en="Exoplanet candidates" /></h3>
+      <p class="tipo"><T es="Investigación universitaria" en="University research" /></p>
+      <p class="simple"><T es="Buscar, en datos de un telescopio, cuáles señales podrían ser planetas." en="Searching telescope data for the signals that could be planets." /></p>
+      <p class="suave"><T es="Datos de la misión Kepler de la NASA. Comparé nueve clasificadores y XGBoost salió primero, con ROC-AUC 0,980." en="NASA Kepler mission data. I compared nine classifiers and XGBoost came first, with ROC-AUC 0.980." /></p>
+      <h4><T es="Resultados" en="Results" /></h4>
+      <ul class="puntos">
+        <li><T es="ROC-AUC 0,935 contra 589 casos que la NASA resolvió después." en="ROC-AUC 0.935 against 589 cases NASA resolved later." /></li>
+        <li><T es="Priorizó el 80 % de los planetas que luego se confirmaron." en="It prioritized 80% of the planets later confirmed." /></li>
+        <li><T es="2 248 candidatos ordenados por probabilidad." en="2,248 candidates ranked by probability." /></li>
+      </ul>
+      <h4><T es="Qué lo diferencia" en="What sets it apart" /></h4>
+      <ul class="puntos">
+        <li><T es="No da solo un sí o no: cada candidato trae su intervalo de incertidumbre." en="Not just yes or no: every candidate comes with an uncertainty interval." /></li>
+        <li><T es="Agrega variables basadas en física y explica cada predicción con SHAP." en="It adds physics-based features and explains each prediction with SHAP." /></li>
+        <li><T es="Comparado con el sistema automático de la NASA (Robovetter), capta información distinta y lo complementa." en="Compared with NASA's automated system (Robovetter), it captures different information and complements it." /></li>
+      </ul>
+    </article>
+    <article class="aparece">
+      <Visual tipo="ataque" />
+      <h3><T es="Detección de ataques con machine learning" en="Attack detection with machine learning" /></h3>
+      <p class="tipo"><T es="Ejercicio técnico" en="Technical exercise" /></p>
+      <p class="simple"><T es="Detectar cuando alguien prueba contraseñas robadas en muchas cuentas." en="Spotting when someone tries stolen passwords on many accounts." /></p>
+      <p class="suave"><T es="Credential stuffing: se combina análisis de grafos con modelos supervisados." en="Credential stuffing: graph analysis combined with supervised models." /></p>
+      <h4>Machine learning</h4>
+      <ul class="puntos">
+        <li><T es="Comparé regresión logística, random forest y gradient boosting contra una regla simple." en="I compared logistic regression, random forest and gradient boosting against a simple rule." /></li>
+        <li><T es="Validación cruzada agrupada e intervalos con bootstrap, para no inflar los números." en="Grouped cross-validation and bootstrap intervals, so the numbers are not inflated." /></li>
+        <li><T es="El grafo encuentra grupos que atacan juntos y el modelo cubre casos que se le escapan." en="The graph finds groups attacking together and the model covers cases it misses." /></li>
+      </ul>
+    </article>
+    <article id="proyecto-punchout-rl" class="aparece">
+      <div class="visual-personal rl-visual">
+        <div class="rl-cabecera"><span>REINFORCEMENT LEARNING</span><span class="estado-live"><i></i> AGENT LOOP</span></div>
+        <div class="rl-ciclo">
+          <div class="rl-nodo rl-observacion">
+            <span class="rl-icono">◉</span>
+            <strong><T es="Estado del juego" en="Game state" /></strong>
+            <small><T es="Salud · rival · tiempo" en="Health · opponent · timer" /></small>
+          </div>
+          <span class="rl-flecha">→</span>
+          <div class="rl-nodo rl-modelo">
+            <span class="rl-icono">✳</span>
+            <strong>Dueling DQN</strong>
+            <small><T es="Elige una acción" en="Selects an action" /></small>
+          </div>
+          <span class="rl-flecha">→</span>
+          <div class="rl-nodo rl-emulador">
+            <span class="rl-icono">⌘</span>
+            <strong>BizHawk + Lua</strong>
+            <small><T es="Acción · recompensa" en="Action · reward" /></small>
+          </div>
+        </div>
+        <div class="rl-retro"><i></i><span><T es="La experiencia vuelve al agente para el siguiente paso" en="Experience feeds back to the agent for the next step" /></span><i></i></div>
+      </div>
+      <h3><T es="Aprendizaje por refuerzo en Punch-Out!!" en="Reinforcement learning in Punch-Out!!" /></h3>
+      <p class="tipo"><T es="Proyecto personal · prototipo experimental" en="Personal project · experimental prototype" /></p>
+      <p class="simple"><T es="Un agente aprende a elegir acciones en un juego conectando Python con el emulador BizHawk mediante Lua y TCP local." en="An agent learns to choose actions in a game by connecting Python to the BizHawk emulator through Lua and local TCP." /></p>
+      <p class="suave"><T es="Implementa Dueling Double DQN y Prioritized Experience Replay. El estado se construye con valores del juego, como la salud y las acciones del oponente." en="Implements Dueling Double DQN and Prioritized Experience Replay. The state uses game values such as health and opponent actions." /></p>
+      <p class="nota-proyecto"><T es="Prototipo de aprendizaje. No se afirma que complete el juego de forma consistente." en="Learning prototype. It is not claimed to complete the game consistently." /></p>
+    </article>
+    <article id="proyecto-yolo-personajes" class="aparece">
+      <div class="visual-personal yolo-visual">
+        <div class="yolo-fotograma">
+          <span class="yolo-grid"></span>
+          <span class="yolo-box box-a"><i>Clase A · 0.94</i></span>
+          <span class="yolo-box box-b"><i>Clase B · 0.87</i></span>
+          <span class="yolo-corner corner-a"></span>
+          <span class="yolo-corner corner-b"></span>
+          <span class="yolo-badge">YOLOv8 · DETECTION</span>
+        </div>
+        <div class="yolo-eval">
+          <div class="eval-titulo"><span><T es="Evaluación del modelo" en="Model evaluation" /></span><small>CONFUSION MATRIX</small></div>
+          <div class="confusion-matrix" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <div class="eval-barras" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+      </div>
+      <h3><T es="Detección de personajes con YOLOv8" en="Character detection with YOLOv8" /></h3>
+      <p class="tipo"><T es="Proyecto personal · visión por computadora" en="Personal project · computer vision" /></p>
+      <p class="simple"><T es="Un modelo localiza y clasifica personajes en fotogramas, mostrando cuadros de detección y la confianza de cada predicción." en="A model locates and classifies characters in frames, showing detection boxes and each prediction's confidence." /></p>
+      <p class="suave"><T es="El notebook incluye una matriz de confusión y gráficas de evaluación para revisar el desempeño del detector." en="The notebook includes a confusion matrix and evaluation plots to review detector performance." /></p>
+      <p class="nota-proyecto"><T es="Ilustración conceptual. Los cuadros y valores de confianza son ejemplos, no resultados del modelo." en="Concept illustration. The boxes and confidence values are examples, not model results." /></p>
+    </article>
+  </div>
+</section>
+<script>
+  import { animar } from '../scripts.js';
+  animar();
+</script>
+<style>
+  .rejilla { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); align-items: start; gap: 1.25rem; }
+  article { background: var(--panel); border: 1px solid var(--linea); border-radius: 1.5rem; padding: 1rem 1.25rem 1.5rem; scroll-margin-top: 1.5rem; }
+  article:hover { border-color: var(--sol); }
+  .sub { color: var(--suave); margin: 0 0 1rem; }
+  .rejilla + .sub { margin-top: 3rem; }
+  h3 { margin-bottom: .6rem; }
+  h4 { color: var(--sol); margin: 1.1rem 0 .4rem; font-size: 1rem; }
+  .simple { font-weight: 600; margin-bottom: .6rem; }
+  .tipo { color: var(--violeta); font-weight: 700; font-size: .85rem; margin: -.3rem 0 .6rem; }
+  .puntos { list-style: disc; padding-left: 1.1rem; color: var(--suave); }
+  .visual-personal { position: relative; display: flex; min-height: 15rem; flex-direction: column; justify-content: center; gap: .8rem; overflow: hidden; margin: -.1rem 0 1rem; padding: 1rem; border: 1px solid var(--linea); border-radius: 1rem; background: radial-gradient(ellipse at 50% 45%, color-mix(in srgb, var(--acento) 8%, var(--panel)), var(--panel) 70%); }
+  .rl-cabecera, .eval-titulo { display: flex; align-items: center; justify-content: space-between; gap: .5rem; color: var(--suave); font: 500 .6rem var(--mono); letter-spacing: .07em; }
+  .estado-live { display: inline-flex; align-items: center; gap: .32rem; font-size: .55rem; }
+  .estado-live i { width: .38rem; height: .38rem; border-radius: 50%; background: var(--acento); box-shadow: 0 0 0 3px color-mix(in srgb, var(--acento) 15%, transparent); }
+  .rl-ciclo { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: .4rem; }
+  .rl-nodo { display: flex; min-width: 0; min-height: 6rem; flex-direction: column; justify-content: center; gap: .25rem; padding: .5rem; border: 1px solid var(--linea); border-radius: .55rem; background: color-mix(in srgb, var(--panel-2) 85%, transparent); }
+  .rl-icono { color: var(--acento-2); font-size: 1rem; }
+  .rl-nodo strong { font: 650 .67rem/1.2 var(--display); }
+  .rl-nodo small { color: var(--suave); font-size: .54rem; line-height: 1.3; }
+  .rl-modelo { border-color: color-mix(in srgb, var(--acento) 55%, var(--linea)); }
+  .rl-modelo .rl-icono { color: var(--acento); }
+  .rl-flecha { color: var(--acento-2); font-size: .9rem; }
+  .rl-retro { display: flex; align-items: center; gap: .4rem; color: var(--suave); font-size: .58rem; }
+  .rl-retro i { height: 1px; flex: 1; background: linear-gradient(90deg, transparent, var(--acento-2)); }
+  .rl-retro i:last-child { background: linear-gradient(90deg, var(--acento-2), transparent); }
+  .yolo-visual { display: grid; grid-template-columns: 1.2fr .8fr; align-items: stretch; gap: .7rem; background: radial-gradient(ellipse at 25% 35%, rgba(52, 124, 166, .2), var(--panel) 75%); }
+  .yolo-fotograma { position: relative; display: grid; min-height: 12rem; place-items: center; overflow: hidden; border: 1px solid var(--linea); border-radius: .55rem; background: linear-gradient(145deg, #173347, #152733 45%, #253b3c); }
+  .yolo-grid { position: absolute; inset: 0; opacity: .17; background-image: linear-gradient(rgba(141, 192, 213, .5) 1px, transparent 1px), linear-gradient(90deg, rgba(141, 192, 213, .5) 1px, transparent 1px); background-size: 1.4rem 1.4rem; }
+  .yolo-box { position: absolute; display: block; border: 2px solid #61d5b2; border-radius: .25rem; }
+  .box-a { top: 21%; left: 18%; width: 35%; height: 57%; }
+  .box-b { top: 31%; right: 12%; width: 31%; height: 45%; border-color: #8caaff; }
+  .yolo-box i { position: absolute; top: -.1rem; left: -.1rem; padding: .15rem .25rem; background: #61d5b2; color: #0d191b; font: 600 .48rem var(--mono); font-style: normal; white-space: nowrap; }
+  .box-b i { background: #8caaff; }
+  .yolo-badge { position: absolute; right: .45rem; bottom: .4rem; color: #bbd0dc; font: 500 .5rem var(--mono); }
+  .yolo-corner { position: absolute; width: .8rem; height: .8rem; border-color: var(--acento); border-style: solid; }
+  .corner-a { top: .5rem; left: .5rem; border-width: 1px 0 0 1px; }
+  .corner-b { right: .5rem; bottom: .5rem; border-width: 0 1px 1px 0; }
+  .yolo-eval { display: flex; min-width: 0; flex-direction: column; justify-content: center; gap: .65rem; padding: .7rem; border: 1px solid var(--linea); border-radius: .55rem; background: color-mix(in srgb, var(--panel-2) 85%, transparent); }
+  .eval-titulo { align-items: flex-start; flex-direction: column; font: 600 .6rem var(--display); letter-spacing: 0; }
+  .eval-titulo small { color: var(--suave); font: 500 .46rem var(--mono); letter-spacing: .06em; }
+  .confusion-matrix { display: grid; grid-template-columns: repeat(2, 1fr); width: min(100%, 5rem); aspect-ratio: 1; align-self: center; gap: 2px; padding: 2px; background: var(--linea); }
+  .confusion-matrix i { background: #214f91; }
+  .confusion-matrix i:nth-child(2), .confusion-matrix i:nth-child(3) { background: #396eaa; }
+  .confusion-matrix i:nth-child(4) { background: #183a6b; }
+  .eval-barras { display: flex; height: 2.4rem; align-items: flex-end; justify-content: space-between; gap: 3px; border-bottom: 1px solid var(--linea); }
+  .eval-barras i { width: 11%; height: 44%; border-radius: 2px 2px 0 0; background: var(--acento-2); opacity: .8; }
+  .eval-barras i:nth-child(2), .eval-barras i:nth-child(5), .eval-barras i:nth-child(8) { height: 83%; background: var(--acento); }
+  .eval-barras i:nth-child(3), .eval-barras i:nth-child(6) { height: 62%; }
+  .nota-proyecto { margin-top: .8rem; padding: .6rem .7rem; border-left: 2px solid var(--acento-2); background: color-mix(in srgb, var(--fondo) 50%, transparent); color: var(--suave); font-size: .72rem; }
+  @media (max-width: 35rem) {
+    .yolo-visual { grid-template-columns: 1fr; }
+    .yolo-fotograma { min-height: 9rem; }
+    .yolo-eval { display: grid; grid-template-columns: 1fr auto; padding: .45rem; }
+    .eval-titulo { grid-column: 1 / -1; }
+    .confusion-matrix { width: 3.5rem; }
+  }
+</style>

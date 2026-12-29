@@ -1,0 +1,58 @@
+
+---
+import T from './T.astro';
+---
+<section id="sobre-mi" class="ancho aparece">
+  <h2><T es="Sobre mí" en="About me" /></h2>
+
+  <p class="primero">
+    <T
+      es="Soy ingeniero en Ciencia de Datos, graduado de LEAD University, en Costa Rica."
+      en="I'm a Data Science Engineer from Costa Rica, a graduate of LEAD University."
+    />
+  </p>
+
+  <p class="suave">
+    <T
+      es="Me apasionan la investigación científica, la estadística y las matemáticas. Me gusta meterme de lleno en los problemas, experimentar con los datos, encontrar patrones y construir modelos que después pueda llevar a producción. No me interesa quedarme solamente en el análisis: también disfruto toda la parte de ingeniería que hace posible que las cosas funcionen en el mundo real."
+      en="I'm passionate about scientific research, statistics and mathematics. I enjoy diving into problems, experimenting with data, finding patterns and building models that I can take into production. I'm not interested in stopping at analysis alone; I also enjoy the engineering that makes things work in the real world."
+    />
+  </p>
+
+  <p class="suave otro">
+    <T
+      es="Antes de dedicarme a construir modelos, pasé seis años en Amazon, donde me tocó perseguir fraude, investigar patrones de comportamiento y liderar equipos. Fue una etapa que me dio una perspectiva muy particular sobre los datos y la toma de decisiones."
+      en="Before focusing on building models, I spent six years at Amazon, where I investigated fraud, analyzed behavioral patterns and led teams. That experience gave me a particular perspective on data and decision-making."
+    />
+  </p>
+
+  <p class="suave otro">
+    <T
+      es="Después llegué al mundo del Machine Learning trabajando en una fintech, donde desarrollé y desplegué modelos predictivos. Más adelante, asumí la responsabilidad de toda el área de datos de una empresa de e-commerce, encargándome de prácticamente todo el ciclo: desde pipelines ETL e infraestructura hasta soluciones de inteligencia artificial y sistemas multiagente en producción."
+      en="I later moved into Machine Learning in the fintech sector, where I developed and deployed predictive models. After that, I took ownership of the data function at an e-commerce company, handling practically the entire lifecycle: from ETL pipelines and infrastructure to AI solutions and multi-agent systems in production."
+    />
+  </p>
+
+  <p class="suave otro">
+    <T
+      es="En pocas palabras, me gusta entender cómo funcionan las cosas, experimentar, construir y, sobre todo, llevar las ideas más allá del papel."
+      en="In short, I like understanding how things work, experimenting, building and, above all, taking ideas beyond the drawing board."
+    />
+  </p>
+</section>
+
+<style>
+  .primero {
+    font-size: clamp(1.3rem, 3vw, 1.8rem);
+    max-width: 36ch;
+    margin-bottom: 1rem;
+  }
+
+  .suave {
+    max-width: 60ch;
+  }
+
+  .otro {
+    margin-top: 1rem;
+  }
+</style>

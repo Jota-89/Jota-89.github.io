@@ -1,0 +1,332 @@
+---
+import T from './T.astro';
+import Demo from './Demo.astro';
+
+const areas = [
+  { id: 'direccion', rutas: ['ceo'], nombre: ['Dirección', 'Leadership'], x: 500, y: 250, etiquetaY: 278, offset: [10, 17], spoke: 'M500 337 L500 280', personas: [[320, 112], [390, 90], [460, 80], [540, 80], [610, 90], [680, 112]], apps: [[445, 145]], conocimiento: [[475, 165], [495, 155], [515, 155], [535, 165]], proyectos: [[460, 137]], color: '#78a9e8' },
+  { id: 'finanzas', rutas: ['ceo', 'finance'], nombre: ['Finanzas', 'Finance'], x: 330, y: 340, etiquetaY: 370, offset: [18, -4], spoke: 'M455 378 L357 345', personas: [[100, 220], [76, 310], [76, 400], [145, 465]], apps: [[220, 290]], conocimiento: [[245, 288], [265, 310], [260, 350], [240, 390]], proyectos: [[200, 365]], color: '#e9a344' },
+  { id: 'operaciones', rutas: ['ceo', 'team'], nombre: ['Operaciones', 'Operations'], x: 670, y: 340, etiquetaY: 370, offset: [-18, -4], spoke: 'M545 378 L643 345', personas: [[900, 220], [924, 310], [924, 400], [855, 465]], apps: [[780, 290]], conocimiento: [[755, 288], [735, 310], [740, 350], [760, 390]], proyectos: [[800, 365]], color: '#32b5a3' },
+  { id: 'ventas', rutas: ['ceo', 'sales'], nombre: ['Ventas', 'Sales'], x: 410, y: 495, etiquetaY: 525, offset: [16, -12], spoke: 'M470 418 L429 474', personas: [[155, 615], [240, 680], [330, 700], [390, 650]], apps: [[345, 570]], conocimiento: [[330, 530], [350, 545], [390, 565], [430, 560]], proyectos: [[335, 600]], color: '#df8c37' },
+  { id: 'atencion', rutas: ['ceo', 'team', 'support'], nombre: ['Atención al cliente', 'Customer service'], x: 590, y: 495, etiquetaY: 525, offset: [-16, -12], spoke: 'M530 418 L571 474', personas: [[610, 650], [670, 700], [760, 680], [845, 615]], apps: [[655, 570]], conocimiento: [[570, 560], [610, 565], [650, 545], [670, 530]], proyectos: [[665, 600]], color: '#a27bf3' },
+];
+
+const etapas = [
+  { id: 'request', titulo: ['01 · SOLICITUD Y ROL', '01 · REQUEST AND ROLE'], texto: ['La persona inicia la solicitud. KAJAR reconoce su identidad y el alcance de su rol.', 'A person submits a request. KAJAR recognizes their identity and role scope.'] },
+  { id: 'validate', titulo: ['02 · ODINE VALIDA', '02 · ODINE VALIDATES'], texto: ['ODINE aplica permisos, políticas y guardrails antes de delegar cualquier consulta.', 'ODINE applies permissions, policies and guardrails before delegating any request.'] },
+  { id: 'consult', titulo: ['03 · COORDINA Y CONSULTA', '03 · COORDINATES AND RETRIEVES'], texto: ['Activa asistentes especializados y consulta únicamente fuentes disponibles para este rol mediante MCP y tools permitidas.', 'It activates specialized assistants and retrieves only role-authorized sources through approved MCP tools.'] },
+  { id: 'respond', titulo: ['04 · RESPUESTA CONTROLADA', '04 · CONTROLLED RESPONSE'], texto: ['ODINE reúne la respuesta. Toda acción sensible requiere aprobación humana y queda registrada.', 'ODINE assembles the response. Sensitive actions require human approval and are logged.'] },
+];
+
+const perfiles = [
+  {
+    id: 'ceo', rol: ['Dirección · CEO', 'Leadership · CEO'],
+    asistentes: [['Finanzas', 'Finance'], ['Ventas', 'Sales'], ['Operaciones', 'Operations'], ['Atención', 'Customer service']],
+    fuentes: [['Métricas agregadas', 'Aggregated metrics'], ['ERP / Finanzas', 'ERP / Finance'], ['CRM / Pipeline', 'CRM / Pipeline'], ['SLA por área', 'Department SLAs']],
+    herramientas: [['MCP: consultar métricas', 'MCP: read metrics'], ['MCP: consultar CRM', 'MCP: read CRM'], ['Acceso agregado', 'Aggregated access']],
+  },
+  {
+    id: 'team', rol: ['Líder de equipo', 'Team lead'],
+    asistentes: [['Operaciones', 'Operations'], ['Atención', 'Customer service']],
+    fuentes: [['Cola de solicitudes', 'Request queue'], ['Métricas del equipo', 'Team metrics'], ['Procedimientos', 'Procedures']],
+    herramientas: [['MCP: leer cola', 'MCP: read queue'], ['MCP: consultar SLA', 'MCP: read SLA'], ['Alcance del equipo', 'Team-scoped access']],
+  },
+  {
+    id: 'support', rol: ['Atención al cliente', 'Customer service'],
+    asistentes: [['Atención', 'Customer service'], ['CRM', 'CRM'], ['Conocimiento', 'Knowledge']],
+    fuentes: [['Buzón autorizado', 'Authorized inbox'], ['Historial del CRM', 'CRM history'], ['Base de conocimiento', 'Knowledge base']],
+    herramientas: [['MCP: buscar correo', 'MCP: search email'], ['MCP: consultar CRM', 'MCP: read CRM'], ['CRM: actualizar caso*', 'CRM: update case*']],
+  },
+  {
+    id: 'finance', rol: ['Gerencia de Finanzas', 'Finance manager'],
+    asistentes: [['Finanzas', 'Finance'], ['Operaciones', 'Operations']],
+    fuentes: [['Presupuesto', 'Budget'], ['ERP / costos', 'ERP / Costs'], ['Compromisos de proveedores', 'Vendor commitments']],
+    herramientas: [['MCP: consultar ERP', 'MCP: read ERP'], ['MCP: analizar costos', 'MCP: analyze costs'], ['Solo cuentas autorizadas', 'Authorized accounts only']],
+  },
+  {
+    id: 'sales', rol: ['Liderazgo de Ventas', 'Sales lead'],
+    asistentes: [['Ventas', 'Sales'], ['Datos', 'Data'], ['Conocimiento', 'Knowledge']],
+    fuentes: [['CRM / Pipeline', 'CRM / Pipeline'], ['Interacciones recientes', 'Recent interactions'], ['Guías comerciales', 'Sales playbooks']],
+    herramientas: [['MCP: consultar oportunidades', 'MCP: read opportunities'], ['MCP: buscar interacciones', 'MCP: search interactions'], ['CRM: crear tarea*', 'CRM: create task*']],
+  },
+];
+---
+
+<section id="kajar" class="kajar ancho aparece">
+  <header class="intro-kajar">
+    <p class="etiqueta"><T es="Producto propio · Inteligencia agéntica empresarial" en="Our platform · Enterprise agentic intelligence" /></p>
+    <h2>KAJAR<span>.</span></h2>
+    <p class="claim"><T es="KAJAR conecta la IA personal de cada colaborador con los asistentes y sistemas de toda la empresa." en="KAJAR connects each employee's personal AI with the assistants and systems across the company." /></p>
+    <p class="detalle"><T es="ODINE es el motor que entiende cada solicitud, coordina los asistentes especializados, consulta datos con herramientas autorizadas y devuelve respuestas o acciones sujetas a permisos y aprobación." en="ODINE is the engine that understands each request, coordinates specialist assistants, retrieves data through approved tools and returns responses or actions subject to permissions and approval." /></p>
+  </header>
+
+  <div class="grafo-shell" data-kajar-graph data-scenario="ceo" data-step="request">
+    <div class="grafo-cabecera">
+      <div>
+        <span class="micro"><T es="ARQUITECTURA DE KAJAR" en="KAJAR ARCHITECTURE" /></span>
+        <p><T es="Cada persona tiene su IA. Cada área tiene la suya y se conecta con las demás a través de ODINE." en="Every person has a personal AI. Each department has its own and connects with others through ODINE." /></p>
+      </div>
+      <span class="nucleo-label"><i></i><T es="ODINE · cerebro central" en="ODINE · central brain" /></span>
+    </div>
+    <div class="leyenda-grafo">
+      <span><i class="leyenda-persona"><b></b></i><T es="Diamante verde: IA personal" en="Green diamond: personal AI" /></span>
+      <span><i class="leyenda-area"></i><T es="Círculo de color: IA del área" en="Colored circle: department AI" /></span>
+      <span><i class="leyenda-odine"></i><T es="Centro: ODINE" en="Center: ODINE" /></span>
+      <span><i class="leyenda-app"></i><T es="Cuadrado azul: aplicación" en="Blue square: application" /></span>
+      <span><i class="leyenda-conocimiento"></i><T es="Punto dorado: conocimiento" en="Gold dot: knowledge" /></span>
+      <span><i class="leyenda-proyecto"></i><T es="Punto gris: proyecto" en="Gray dot: project" /></span>
+    </div>
+    <p class="mapa-hint"><T es="Desliza para recorrer la red completa." en="Swipe to explore the full network." /></p>
+    <div class="mapa-scroll">
+    <div class="mapa-organizacion">
+      <svg class="grafo-red" viewBox="0 0 1000 760" role="img" aria-label="Red organizacional de KAJAR, con ODINE conectado a las áreas, las personas y los recursos autorizados">
+        <g class="conexiones-areas">
+          {areas.map((area) => <path class="conexion-area" data-rutas={area.rutas.join(' ')} style={`--area:${area.color}`} d={area.spoke} />)}
+        </g>
+        {areas.map((area) => (
+          <g class="sector-red" data-rutas={area.rutas.join(' ')} style={`--area:${area.color}`}>
+            {area.personas.map(([x, y]) => (
+              <g>
+                <path class="conexion-personal" d={`M${x + area.offset[0]} ${y + area.offset[1]} L${area.x} ${area.y}`} />
+                <path class="conexion-persona-ia" d={`M${x} ${y} L${x + area.offset[0]} ${y + area.offset[1]}`} />
+              </g>
+            ))}
+            {area.apps.map(([x, y]) => <path class="conexion-recurso" d={`M${x} ${y} L${area.x} ${area.y}`} />)}
+            {area.conocimiento.map(([x, y]) => <path class="conexion-recurso" d={`M${x} ${y} L${area.x} ${area.y}`} />)}
+            {area.proyectos.map(([x, y]) => <path class="conexion-recurso" d={`M${x} ${y} L${area.x} ${area.y}`} />)}
+          </g>
+        ))}
+        {areas.map((area) => (
+          <g class="sector-red" data-rutas={area.rutas.join(' ')} style={`--area:${area.color}`}>
+            {area.apps.map(([x, y]) => <rect class="nodo-aplicacion" x={x - 5} y={y - 5} width="10" height="10" rx="1.5" />)}
+            {area.conocimiento.map(([x, y]) => <circle class="nodo-conocimiento" cx={x} cy={y} r="3.4" />)}
+            {area.proyectos.map(([x, y]) => <circle class="nodo-proyecto" cx={x} cy={y} r="3" />)}
+            {area.personas.map(([x, y]) => (
+              <g class="persona-red">
+                <circle class="persona-circulo" cx={x} cy={y} r="14" />
+                <circle class="persona-icono" cx={x} cy={y - 3.5} r="2.6" />
+                <path class="persona-icono" d={`M${x - 5} ${y + 7}v-1.6a5 5 0 0 1 10 0V${y + 7}z`} />
+                <rect class="nodo-ia-personal" x={x + area.offset[0] - 4} y={y + area.offset[1] - 4} width="8" height="8" rx="1" transform={`rotate(45 ${x + area.offset[0]} ${y + area.offset[1]})`} />
+              </g>
+            ))}
+            <g class="nodo-area-grafo">
+              <circle class="halo-area" cx={area.x} cy={area.y} r="34" />
+              <circle class="centro-area" cx={area.x} cy={area.y} r="24" />
+              {area.id === 'direccion' && <path class="icono-area" d={`M${area.x - 10} ${area.y + 8}v-7h5v7 M${area.x - 2} ${area.y + 8}v-13h5v13 M${area.x + 6} ${area.y + 8}v-9h5v9`} />}
+              {area.id === 'finanzas' && <path class="icono-area" d={`M${area.x} ${area.y - 11}v22 M${area.x + 6} ${area.y - 6}c-2-4-12-4-12 1 0 6 12 2 12 8 0 5-10 5-13 1`} />}
+              {area.id === 'operaciones' && <g class="icono-area"><path d={`M${area.x - 6} ${area.y - 5} L${area.x + 6} ${area.y - 5} L${area.x} ${area.y + 6} Z`} /><circle cx={area.x - 6} cy={area.y - 5} r="2.5" /><circle cx={area.x + 6} cy={area.y - 5} r="2.5" /><circle cx={area.x} cy={area.y + 6} r="2.5" /></g>}
+              {area.id === 'ventas' && <path class="icono-area" d={`M${area.x - 10} ${area.y + 8}l7-7 4 4 9-10 M${area.x + 4} ${area.y - 5}h6v6`} />}
+              {area.id === 'atencion' && <path class="icono-area" d={`M${area.x - 10} ${area.y - 7}h20v13H${area.x + 1}l-6 5v-5h-5z M${area.x - 5} ${area.y}h.1 M${area.x} ${area.y}h.1 M${area.x + 5} ${area.y}h.1`} />}
+            </g>
+          </g>
+        ))}
+        <g class="nucleo-grafo">
+          <circle class="centro-nucleo" cx="500" cy="385" r="49" />
+          <text class="nucleo-rotulo-svg" x="500" y="385" text-anchor="middle" dominant-baseline="central">ODINE</text>
+        </g>
+      </svg>
+      {areas.map((area) => (
+        <span class="etiqueta-area" style={`--area:${area.color};left:${area.x / 10}%;top:${area.etiquetaY / 7.6}%`}>
+          <i></i><T es={area.nombre[0]} en={area.nombre[1]} />
+        </span>
+      ))}
+    </div>
+    </div>
+    <p class="aislamiento"><T es="Las áreas no se conectan directamente. ODINE coordina el intercambio según los permisos de cada rol." en="Departments do not connect directly. ODINE coordinates information sharing according to each role's permissions." /></p>
+    <div class="transicion-kajar" aria-live="polite">
+      <div class="linea-etapas">
+        {etapas.map((etapa, i) => (
+          <span class="marca-etapa" data-marca-etapa={etapa.id}>
+            <i>{`0${i + 1}`}</i><T es={etapa.titulo[0].split(' · ')[1]} en={etapa.titulo[1].split(' · ')[1]} />
+          </span>
+        ))}
+      </div>
+      <div class="detalle-etapa">
+        {etapas.map((etapa, i) => (
+          <div class="copy-etapa" data-copy-etapa={etapa.id} hidden={i !== 0}>
+            <span class="micro"><T es={etapa.titulo[0]} en={etapa.titulo[1]} /></span>
+            <p><T es={etapa.texto[0]} en={etapa.texto[1]} /></p>
+          </div>
+        ))}
+        <div class="contexto-especialistas" data-copy-etapa="consult" hidden>
+          {perfiles.map((perfil, i) => (
+            <div class="perfil-flujo" data-perfil={perfil.id} hidden={i !== 0}>
+              <span><T es="Subagentes" en="Subagents" /></span>
+              <div class="chips-flujo">{perfil.asistentes.map((asistente) => <i><T es={asistente[0]} en={asistente[1]} /></i>)}</div>
+              <span><T es="Fuentes y tools del rol" en="Role-authorized sources and tools" /></span>
+              <div class="chips-flujo">{perfil.fuentes.map((fuente) => <i><T es={fuente[0]} en={fuente[1]} /></i>)}{perfil.herramientas.map((herramienta) => <i><T es={herramienta[0]} en={herramienta[1]} /></i>)}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+    <p class="nota-flujo"><T es="El modelo interpreta y propone; la plataforma hace cumplir los permisos, limita cada tool y registra las acciones sensibles, que requieren aprobación humana." en="The model interprets and proposes; the platform enforces permissions, limits each tool and audits sensitive actions, which require human approval." /></p>
+  </div>
+
+  <div class="seguridad-kajar">
+    <div class="seguridad-intro">
+      <p class="etiqueta"><T es="SEGURIDAD Y CONTROL" en="SECURITY AND CONTROL" /></p>
+      <h3><T es="La confianza se diseña fuera del modelo." en="Trust is designed outside the model." /></h3>
+      <p><T es="El modelo interpreta y propone; no define sus permisos ni tiene acceso libre a los sistemas." en="The model interprets and proposes; it does not define its permissions or have unrestricted system access." /></p>
+    </div>
+    <div class="seguridad-grid">
+      <article><span>01</span><h4><T es="Permisos por rol" en="Role-based access" /></h4><p><T es="Identidad, equipo y cuentas autorizadas limitan cada consulta." en="Identity, team and authorized accounts limit every retrieval." /></p></article>
+      <article><span>02</span><h4><T es="MCP y tools permitidas" en="Approved MCP tools" /></h4><p><T es="Operaciones concretas, validaciones y guardrails; no acceso irrestricto." en="Defined operations, validation and guardrails; no unrestricted access." /></p></article>
+      <article><span>03</span><h4><T es="Aprobación y trazabilidad" en="Approval and traceability" /></h4><p><T es="Las acciones sensibles esperan confirmación y dejan registro para auditoría." en="Sensitive actions require confirmation and leave an audit trail." /></p></article>
+    </div>
+  </div>
+
+  <div class="demo-intro">
+    <p class="etiqueta"><T es="PRUÉBALO POR ROL · SIMULACIÓN CON DATOS FICTICIOS" en="TRY IT BY ROLE · FICTIONAL-DATA DEMO" /></p>
+    <h3><T es="Mismo cerebro. Distintos equipos. Decisiones con contexto." en="One brain. Different teams. Context-aware decisions." /></h3>
+    <p><T es="Elige un perfil para ver cómo ODINE coordina asistentes y datos ficticios. La demo no está conectada a sistemas reales." en="Choose a role to see how ODINE coordinates assistants and fictional data. The demo is not connected to live systems." /></p>
+  </div>
+  <Demo modo="kajar" />
+</section>
+
+<script>
+  const graph = document.querySelector<HTMLElement>('[data-kajar-graph]');
+  const etapas = ['request', 'validate', 'consult', 'respond'];
+  let etapaActual = 0;
+  const mostrarEtapa = (index: number) => {
+    if (!graph) return;
+    const etapa = etapas[index];
+    graph.dataset.step = etapa;
+    graph.querySelectorAll<HTMLElement>('[data-copy-etapa]').forEach((item) => { item.hidden = item.dataset.copyEtapa !== etapa; });
+    graph.querySelectorAll<HTMLElement>('[data-marca-etapa]').forEach((item) => {
+      item.classList.toggle('activa', item.dataset.marcaEtapa === etapa);
+    });
+  };
+  window.addEventListener('kajar-scenario-change', ((event: CustomEvent<string>) => {
+    if (!graph || !['ceo', 'team', 'support', 'finance', 'sales'].includes(event.detail)) return;
+    graph.dataset.scenario = event.detail;
+    graph.querySelectorAll<HTMLElement>('[data-perfil]').forEach((item) => { item.hidden = item.dataset.perfil !== event.detail; });
+    etapaActual = 0;
+    mostrarEtapa(etapaActual);
+  }) as EventListener);
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    window.setInterval(() => {
+      etapaActual = (etapaActual + 1) % etapas.length;
+      mostrarEtapa(etapaActual);
+    }, 3200);
+  }
+</script>
+
+<style>
+  [hidden] { display: none !important; }
+  .kajar { padding-top: clamp(4rem, 8vw, 7rem); }
+  .intro-kajar { max-width: 55rem; margin-bottom: 2rem; }
+  .intro-kajar .etiqueta { margin-bottom: 1rem; }
+  .intro-kajar h2 { margin: 0 0 .85rem; font: 700 clamp(2.6rem, 6vw, 4.5rem)/1 'Unbounded Variable', var(--display); letter-spacing: -.075em; }
+  .intro-kajar h2 span { color: var(--acento); }
+  .claim { max-width: 43ch; font: 550 clamp(1.2rem, 2vw, 1.55rem)/1.4 var(--display); letter-spacing: -.025em; }
+  .detalle { max-width: 66ch; margin-top: .8rem; color: var(--suave); }
+  .grafo-shell { overflow: hidden; border: 1px solid var(--linea); border-radius: .75rem; background: var(--panel); box-shadow: var(--sombra); }
+  .grafo-cabecera { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem 1.2rem; border-bottom: 1px solid var(--linea); }
+  .micro, .nodo-rotulo { color: var(--suave); font: 500 .63rem var(--mono); letter-spacing: .08em; }
+  .grafo-cabecera p { margin-top: .25rem; font-size: .88rem; }
+  .nucleo-label { display: inline-flex; align-items: center; gap: .45rem; color: var(--suave); font-size: .72rem; white-space: nowrap; }
+  .nucleo-label i { width: .45rem; height: .45rem; border-radius: 50%; background: var(--acento); box-shadow: 0 0 0 .25rem color-mix(in srgb, var(--acento) 16%, transparent); }
+  .mapa-hint { display: none; }
+  .mapa-scroll { width: 100%; overflow-x: auto; scrollbar-color: var(--linea) transparent; }
+  .mapa-organizacion { position: relative; width: min(100%, 1000px); aspect-ratio: 1000 / 760; margin: .2rem auto 0; }
+  .grafo-red { display: block; width: 100%; height: auto; overflow: visible; }
+  .conexion-area, .conexion-personal, .conexion-persona-ia, .conexion-recurso { fill: none; vector-effect: non-scaling-stroke; }
+  .conexion-area { stroke: var(--area); stroke-width: 2.5; opacity: .7; transition: stroke-width .25s, opacity .25s; }
+  .conexion-personal { stroke: var(--area); stroke-width: 1.05; opacity: .32; }
+  .conexion-persona-ia { stroke: var(--area); stroke-width: 1.15; opacity: .62; }
+  .conexion-recurso { stroke: var(--area); stroke-width: .8; opacity: .2; }
+  .persona-circulo { fill: var(--panel); stroke: var(--area); stroke-width: 1.8; }
+  .persona-icono { fill: var(--area); }
+  .nodo-ia-personal { fill: var(--acento); stroke: var(--panel); stroke-width: 1; }
+  .nodo-aplicacion { fill: #4e83df; stroke: var(--panel); stroke-width: 1; }
+  .nodo-conocimiento { fill: #efad35; }
+  .nodo-proyecto { fill: #8496a7; }
+  .halo-area { fill: var(--area); opacity: .15; transition: opacity .25s; }
+  .centro-area { fill: var(--area); stroke: var(--panel); stroke-width: 2; }
+  .icono-area { fill: none; stroke: #f7f8f6; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .centro-nucleo { fill: var(--fondo); stroke: var(--acento); stroke-width: 1.5; transition: filter .25s, stroke-width .25s; }
+  .nucleo-rotulo-svg { fill: var(--tinta); font: 700 22px 'Unbounded Variable', var(--display); letter-spacing: -1px; }
+  .etiqueta-area { position: absolute; z-index: 2; display: flex; align-items: center; gap: .35rem; padding: .2rem .48rem; transform: translateX(-50%); border: 1px solid color-mix(in srgb, var(--area) 55%, var(--linea)); border-radius: 999px; background: var(--panel); color: var(--tinta); font: 600 clamp(.7rem, 1vw, .82rem)/1.2 var(--display); white-space: nowrap; box-shadow: 0 2px 8px rgba(0,0,0,.18); }
+  .etiqueta-area i { width: .42rem; height: .42rem; flex: 0 0 auto; border-radius: 50%; background: var(--area); }
+  .grafo-shell[data-scenario="ceo"] .conexion-area[data-rutas~="ceo"],
+  .grafo-shell[data-scenario="team"] .conexion-area[data-rutas~="team"],
+  .grafo-shell[data-scenario="support"] .conexion-area[data-rutas~="support"],
+  .grafo-shell[data-scenario="finance"] .conexion-area[data-rutas~="finance"],
+  .grafo-shell[data-scenario="sales"] .conexion-area[data-rutas~="sales"] { stroke-width: 4; opacity: 1; }
+  .grafo-shell[data-scenario="ceo"] .sector-red[data-rutas~="ceo"] .halo-area,
+  .grafo-shell[data-scenario="team"] .sector-red[data-rutas~="team"] .halo-area,
+  .grafo-shell[data-scenario="support"] .sector-red[data-rutas~="support"] .halo-area,
+  .grafo-shell[data-scenario="finance"] .sector-red[data-rutas~="finance"] .halo-area,
+  .grafo-shell[data-scenario="sales"] .sector-red[data-rutas~="sales"] .halo-area { opacity: .3; }
+  .grafo-shell[data-step="consult"] .conexion-personal,
+  .grafo-shell[data-step="consult"] .conexion-recurso { stroke-dasharray: 3 6; animation: datos-en-red .8s linear infinite; opacity: .75; }
+  .grafo-shell[data-step="validate"] .centro-nucleo,
+  .grafo-shell[data-step="respond"] .centro-nucleo { stroke-width: 3; filter: drop-shadow(0 0 4px var(--acento)); }
+  .transicion-kajar { padding: .85rem 1rem 1rem; border-top: 1px solid var(--linea); background: color-mix(in srgb, var(--fondo) 45%, transparent); }
+  .linea-etapas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .45rem; margin-bottom: .75rem; }
+  .marca-etapa { display: flex; min-width: 0; align-items: center; gap: .35rem; padding-bottom: .35rem; border-bottom: 2px solid var(--linea); color: var(--suave); font: 500 .58rem var(--mono); letter-spacing: .02em; transition: color .2s, border-color .2s; }
+  .marca-etapa i { display: grid; width: 1.25rem; height: 1.25rem; flex: 0 0 auto; place-items: center; border: 1px solid var(--linea); border-radius: 50%; font-style: normal; }
+  .marca-etapa.activa { border-color: var(--acento); color: var(--acento); }
+  .marca-etapa.activa i { border-color: var(--acento); background: color-mix(in srgb, var(--acento) 15%, var(--panel)); }
+  .detalle-etapa { display: grid; grid-template-columns: minmax(13rem, .8fr) minmax(0, 1.2fr); align-items: center; gap: 1rem; min-height: 4.2rem; }
+  .copy-etapa .micro { color: var(--acento-2); }
+  .copy-etapa p { max-width: 58ch; margin-top: .3rem; color: var(--tinta); font-size: .78rem; line-height: 1.45; }
+  .contexto-especialistas { min-width: 0; }
+  .perfil-flujo { display: grid; gap: .3rem; }
+  .perfil-flujo > span { margin-top: .16rem; color: var(--suave); font: 500 .58rem var(--mono); letter-spacing: .04em; text-transform: uppercase; }
+  .chips-flujo { display: flex; flex-wrap: wrap; gap: .25rem; }
+  .chips-flujo i { padding: .22rem .35rem; border: 1px solid var(--linea); border-radius: .25rem; color: var(--tinta); font-size: .6rem; font-style: normal; line-height: 1.3; }
+  .nota-flujo { margin-top: .8rem; padding: .7rem .8rem; border-left: 2px solid var(--acento); background: var(--panel); color: var(--suave); font-size: .73rem; line-height: 1.5; }
+  .grafo-shell[data-step="request"][data-scenario="ceo"] .sector-red[data-rutas~="ceo"] .persona-circulo,
+  .grafo-shell[data-step="request"][data-scenario="team"] .sector-red[data-rutas~="team"] .persona-circulo,
+  .grafo-shell[data-step="request"][data-scenario="support"] .sector-red[data-rutas~="support"] .persona-circulo,
+  .grafo-shell[data-step="request"][data-scenario="finance"] .sector-red[data-rutas~="finance"] .persona-circulo,
+  .grafo-shell[data-step="request"][data-scenario="sales"] .sector-red[data-rutas~="sales"] .persona-circulo { animation: persona-latido 1.1s ease-in-out infinite alternate; }
+  .leyenda-grafo { display: flex; flex-wrap: wrap; justify-content: center; gap: .65rem 1.25rem; padding: .8rem 1rem; border-bottom: 1px solid var(--linea); background: color-mix(in srgb, var(--fondo) 45%, transparent); }
+  .leyenda-grafo span { display: inline-flex; align-items: center; gap: .4rem; color: var(--suave); font-size: .67rem; white-space: nowrap; }
+  .leyenda-grafo > span > i { position: relative; display: inline-block; width: .58rem; height: .58rem; flex: 0 0 auto; border-radius: 50%; }
+  .leyenda-persona { width: .85rem !important; height: .85rem !important; border: 1px solid var(--acento-2); }
+  .leyenda-persona::before { position: absolute; top: 2px; left: 50%; width: 3px; height: 3px; border-radius: 50%; background: var(--acento-2); content: ''; transform: translateX(-50%); }
+  .leyenda-persona b { position: absolute; bottom: 1px; left: 50%; width: 6px; height: 3px; border-radius: 4px 4px 1px 1px; background: var(--acento-2); transform: translateX(-50%); }
+  .leyenda-persona::after { position: absolute; top: -3px; right: -4px; width: 5px; height: 5px; background: var(--acento); content: ''; transform: rotate(45deg); }
+  .leyenda-area { background: conic-gradient(#78a9e8 0 20%, #e9a344 20% 40%, #32b5a3 40% 60%, #df8c37 60% 80%, #a27bf3 80%); }
+  .leyenda-odine { background: var(--acento); box-shadow: 0 0 0 2px color-mix(in srgb, var(--acento) 20%, transparent); }
+  .leyenda-app { border-radius: 1px !important; background: #4e83df; }
+  .leyenda-conocimiento { background: #efad35; }
+  .leyenda-proyecto { background: #8496a7; }
+  .aislamiento { margin: 0; padding: 0 .8rem .85rem; color: var(--suave); font-size: .72rem; text-align: center; }
+  @keyframes datos-en-red { to { stroke-dashoffset: -9; } }
+  @keyframes persona-latido { to { filter: drop-shadow(0 0 5px var(--area)); } }
+  @media (prefers-reduced-motion: reduce) {
+    .grafo-red *, .conexion-personal, .conexion-recurso { animation: none !important; }
+  }
+  .seguridad-kajar { display: grid; grid-template-columns: minmax(14rem, .7fr) minmax(0, 1.3fr); gap: 2rem; margin-top: clamp(2.5rem, 6vw, 4rem); padding-top: 1.5rem; border-top: 1px solid var(--linea); }
+  .seguridad-intro .etiqueta { margin-bottom: .65rem; }
+  .seguridad-intro h3 { margin-bottom: .65rem; font-size: clamp(1.35rem, 2.5vw, 1.8rem); }
+  .seguridad-intro p:last-child { color: var(--suave); font-size: .88rem; }
+  .seguridad-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; }
+  .seguridad-grid article { padding: .8rem; border: 1px solid var(--linea); border-radius: .45rem; background: var(--panel); }
+  .seguridad-grid article > span { color: var(--acento-2); font: 500 .62rem var(--mono); }
+  .seguridad-grid h4 { margin: .35rem 0; font: 650 .84rem var(--display); }
+  .seguridad-grid p { color: var(--suave); font-size: .72rem; line-height: 1.45; }
+  .demo-intro { max-width: 54rem; margin: clamp(3rem, 7vw, 5rem) 0 1.4rem; }
+  .demo-intro .etiqueta { margin-bottom: .65rem; }
+  .demo-intro h3 { margin-bottom: .55rem; font-size: clamp(1.45rem, 3vw, 2rem); }
+  .demo-intro p:last-child { color: var(--suave); }
+  @media (max-width: 68rem) {
+    .seguridad-kajar { grid-template-columns: 1fr; gap: 1rem; }
+  }
+  @media (max-width: 54rem) {
+    .mapa-hint { display: block; padding: .6rem 1rem 0; color: var(--suave); font-size: .67rem; }
+    .mapa-organizacion { width: 720px; max-width: none; margin: 0; }
+    .detalle-etapa { grid-template-columns: 1fr; gap: .6rem; }
+    .seguridad-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 34rem) {
+    .grafo-cabecera { align-items: flex-start; }
+    .grafo-cabecera { flex-direction: column; }
+    .linea-etapas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .leyenda-grafo { justify-content: flex-start; gap: .6rem .8rem; }
+    .seguridad-grid { grid-template-columns: 1fr; }
+  }
+</style>

@@ -1,0 +1,17 @@
+---
+import T from './T.astro';
+import { AGENDA_URL, EMAIL } from '../config.js';
+
+const href = AGENDA_URL || `mailto:${EMAIL}?subject=${encodeURIComponent('Reunión')}`;
+const external = Boolean(AGENDA_URL);
+---
+
+<a
+  class="boton"
+  href={href}
+  target={external ? '_blank' : undefined}
+  rel={external ? 'noopener noreferrer' : undefined}
+  data-goatcounter-click="agendar"
+>
+  <T es="Agendemos 30 minutos" en="Book 30 minutes" />
+</a>

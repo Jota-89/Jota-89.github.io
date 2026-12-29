@@ -1,0 +1,418 @@
+---
+import T from './T.astro';
+const casos = [
+  {
+    nombre: ['Mover fecha', 'Change delivery date'],
+    eventos: [
+      { tipo: 'cliente', texto: ['¿Pueden mover el pedido #4821 al viernes 19?', 'Can you move order #4821 to Friday the 19th?'], herramienta: ['', ''], actualizaciones: [] },
+      { tipo: 'agente', texto: ['Veo el pedido #4821. ¿Confirmas el cambio de entrega para el viernes 19?', 'I found order #4821. Do you confirm changing the delivery date to Friday the 19th?'], herramienta: ['', ''], actualizaciones: [] },
+      { tipo: 'cliente', texto: ['Sí, confirmo el cambio al viernes 19.', 'Yes, I confirm the change to Friday the 19th.'], herramienta: ['', ''], actualizaciones: [] },
+      { tipo: 'accion', texto: ['Con tu confirmación, verifico que la fecha esté disponible y actualizo el pedido.', 'With your confirmation, I check that the date is available and update the order.'], herramienta: ['actualizar_fecha(pedido=4821, fecha="viernes 19", confirmado=true)', 'update_order_date(order=4821, date="Friday 19", confirmed=true)'], actualizaciones: [['Base de datos', 'Entrega del pedido #4821: viernes 19', 'Order #4821 delivery: Friday the 19th'], ['CRM', 'Fecha prometida actualizada tras confirmar', 'Promised date updated after confirmation']] },
+      { tipo: 'agente', texto: ['Confirmado. El pedido #4821 quedó programado para el viernes 19.', 'Confirmed. Order #4821 is now scheduled for Friday the 19th.'], herramienta: ['', ''], actualizaciones: [] },
+    ],
+  },
+  {
+    nombre: ['Consultar precio', 'Check a price'],
+    eventos: [
+      { tipo: 'cliente', texto: ['¿En cuánto está la bolsa grande?', 'How much is the large bag?'], herramienta: ['', ''], actualizaciones: [] },
+      { tipo: 'agente', texto: ['¿La presentación de 15 kg? Puedo revisar también si hay existencias.', 'The 15 kg size? I can also check whether it is in stock.'], herramienta: ['', ''], actualizaciones: [] },
+      { tipo: 'cliente', texto: ['Sí, esa. ¿Tienen disponible?', 'Yes, that one. Is it available?'], herramienta: ['', ''], actualizaciones: [] },
+      { tipo: 'accion', texto: ['Consulto el catálogo y registro la pregunta del cliente.', 'I check the catalog and log the customer inquiry.'], herramienta: ['consultar_producto(id=bolsa_15kg)', 'get_product(product=15kg_bag)'], actualizaciones: [['Base de datos', 'Precio y existencias consultados', 'Price and stock checked'], ['CRM', 'Consulta guardada en el historial', 'Inquiry saved to customer history']] },
+      { tipo: 'agente', texto: ['La bolsa está disponible y consulté su precio. ¿Quiere que la agregue al carrito?', 'The bag is in stock and I checked its price. Would you like me to add it to your cart?'], herramienta: ['', ''], actualizaciones: [] },
+      { tipo: 'cliente', texto: ['Sí, agrégala por favor.', 'Yes, please add it.'], herramienta: ['', ''], actualizaciones: [] },
+      { tipo: 'accion', texto: ['Agrego una bolsa al carrito y guardo la acción.', 'I add one bag to the cart and log the action.'], herramienta: ['agregar_al_carrito(producto=bolsa_15kg, cantidad=1)', 'add_to_cart(product=15kg_bag, quantity=1)'], actualizaciones: [['Base de datos', 'Producto y cantidad guardados en el carrito', 'Product and quantity saved to the cart'], ['CRM', 'Interés de compra registrado', 'Purchase interest recorded']] },
+      { tipo: 'agente', texto: ['Listo, agregué una bolsa de 15 kg al carrito. Puede revisar el total y confirmar el pedido allí.', 'Done, I added one 15 kg bag to your cart. You can review the total and confirm the order there.'], herramienta: ['', ''], actualizaciones: [] },
+    ],
+  },
+  {
+    nombre: ['Reportar un problema', 'Report a problem'],
+    eventos: [
+      { tipo: 'cliente', texto: ['Me llegó el producto equivocado.', 'I received the wrong product.'], herramienta: ['', ''], actualizaciones: [] },
+      { tipo: 'agente', texto: ['Qué pena. ¿Me comparte el número del pedido para revisar qué pasó?', 'I am sorry about that. Can you share the order number so I can check?'], herramienta: ['', ''], actualizaciones: [] },
+      { tipo: 'cliente', texto: ['Es el #4821. Pedí el de pollo y llegó el de pescado.', 'It is #4821. I ordered chicken, but got fish.'], herramienta: ['', ''], actualizaciones: [] },
+      { tipo: 'accion', texto: ['Abro un caso para soporte y marco el pedido para revisión.', 'I open a support case and flag the order for review.'], herramienta: ['crear_reclamo(pedido=4821)', 'create_support_case(order=4821)'], actualizaciones: [['CRM', 'Caso de soporte creado y asignado', 'Support case created and assigned'], ['Base de datos', 'Pedido marcado para revisión', 'Order flagged for review']] },
+      { tipo: 'agente', texto: ['Ya registré el caso y le paso la conversación a una persona del equipo.', 'I logged the case and am handing this conversation to a team member.'], herramienta: ['', ''], actualizaciones: [] },
+    ],
+  },
+  {
+    nombre: ['Consultar pedido', 'Check an order'],
+    eventos: [
+      { tipo: 'cliente', texto: ['¿Dónde está mi pedido?', 'Where is my order?'], herramienta: ['', ''], actualizaciones: [] },
+      { tipo: 'agente', texto: ['Con gusto. ¿Me confirma el número del pedido?', 'Of course. Can you confirm the order number?'], herramienta: ['', ''], actualizaciones: [] },
+      { tipo: 'cliente', texto: ['El #4821.', 'It is #4821.'], herramienta: ['', ''], actualizaciones: [] },
+      { tipo: 'accion', texto: ['Leo el estado del envío y anoto la consulta en el perfil.', 'I look up the shipment and log the inquiry on the customer profile.'], herramienta: ['consultar_seguimiento(pedido=4821)', 'get_order_tracking(order=4821)'], actualizaciones: [['Base de datos', 'Estado de envío y entrega consultados', 'Shipment and delivery status checked'], ['CRM', 'Consulta añadida al historial', 'Inquiry added to customer history']] },
+      { tipo: 'agente', texto: ['El sistema indica que va en camino y estima entregarlo mañana.', 'The system shows it is on the way, with delivery estimated for tomorrow.'], herramienta: ['', ''], actualizaciones: [] },
+    ],
+  },
+  {
+    nombre: ['Cambiar dirección', 'Change address'],
+    eventos: [
+      { tipo: 'cliente', texto: ['¿Pueden enviar mi pedido a la dirección nueva?', 'Can you send my order to my new address?'], herramienta: ['', ''], actualizaciones: [] },
+      { tipo: 'agente', texto: ['Sí. ¿Me confirma el pedido y que la dirección nueva ya está en su perfil?', 'Yes. Can you confirm the order and that the new address is in your profile?'], herramienta: ['', ''], actualizaciones: [] },
+      { tipo: 'cliente', texto: ['El #4821, y sí, ya la actualicé.', 'Order #4821, and yes, I updated it already.'], herramienta: ['', ''], actualizaciones: [] },
+      { tipo: 'accion', texto: ['Verifico el perfil y sincronizo la dirección con el envío.', 'I verify the profile and sync the address with the shipment.'], herramienta: ['sincronizar_direccion(pedido=4821)', 'sync_shipping_address(order=4821)'], actualizaciones: [['CRM', 'Perfil de contacto verificado', 'Customer profile verified'], ['Base de datos', 'Dirección nueva aplicada al envío', 'New address applied to shipment']] },
+      { tipo: 'agente', texto: ['Listo. El pedido #4821 se enviará a la dirección nueva.', 'Done. Order #4821 will be sent to the new address.'], herramienta: ['', ''], actualizaciones: [] },
+    ],
+  },
+  {
+    nombre: ['Consultar existencias', 'Check stock'],
+    eventos: [
+      { tipo: 'cliente', texto: ['¿Tienen más unidades de ese producto?', 'Do you have more of that product in stock?'], herramienta: ['', ''], actualizaciones: [] },
+      { tipo: 'agente', texto: ['Puedo revisarlo. ¿Busca la bolsa de 15 kg?', 'I can check. Are you looking for the 15 kg bag?'], herramienta: ['', ''], actualizaciones: [] },
+      { tipo: 'cliente', texto: ['Sí, y me interesa que me avisen cuando vuelva a llegar.', 'Yes, and I would like to know when it is back in stock.'], herramienta: ['', ''], actualizaciones: [] },
+      { tipo: 'accion', texto: ['Consulto inventario y guardo el interés para dar seguimiento.', 'I check inventory and save the interest for follow-up.'], herramienta: ['consultar_inventario(producto=bolsa_15kg)', 'check_inventory(product=15kg_bag)'], actualizaciones: [['Base de datos', 'Disponibilidad consultada', 'Availability checked'], ['CRM', 'Interés por el producto registrado', 'Product interest recorded']] },
+      { tipo: 'agente', texto: ['Ahora aparece agotado. Dejé registrado que quiere recibir un aviso cuando vuelva.', 'It is currently out of stock. I noted that you would like an alert when it returns.'], herramienta: ['', ''], actualizaciones: [] },
+    ],
+  },
+  {
+    nombre: ['Calificar un lead con NLP', 'Qualify a lead with NLP'],
+    eventos: [
+      { tipo: 'cliente', texto: ['Hola, busco alimento para cachorro de raza grande.', 'Hi, I am looking for food for a large-breed puppy.'], herramienta: ['', ''], actualizaciones: [] },
+      { tipo: 'agente', texto: ['Con gusto. ¿Le interesa comprarlo pronto o solo está comparando opciones?', 'Of course. Are you looking to buy soon, or just comparing options?'], herramienta: ['', ''], actualizaciones: [] },
+      { tipo: 'cliente', texto: ['Quiero comprar esta semana. ¿Qué opciones tienen?', 'I want to buy this week. What options do you have?'], herramienta: ['', ''], actualizaciones: [] },
+      { tipo: 'accion', texto: ['El clasificador NLP detecta la intención de compra y el producto. El agente registra el lead y crea un ticket para que Atención al cliente le dé seguimiento.', 'The NLP classifier detects purchase intent and the product. The agent records the lead and creates a ticket for Customer Service to follow up.'], herramienta: ['clasificar_y_crear_ticket(mensajes, equipo="Atención al cliente")', 'classify_and_create_ticket(messages, team="Customer Service")'], actualizaciones: [['CRM', 'Lead: intención de compra e interés en alimento para cachorro', 'Lead: purchase intent and puppy food interest'], ['Base de datos', 'Etiquetas y contexto de WhatsApp guardados', 'WhatsApp tags and context saved'], ['Mesa de servicio', 'Ticket CS-204 creado y asignado a Atención al cliente', 'Ticket CS-204 created and assigned to Customer Service']] },
+      { tipo: 'agente', texto: ['Le comparto las opciones para cachorro de raza grande. También abrí el ticket CS-204 para que Atención al cliente le dé seguimiento esta semana.', 'I will share the large-breed puppy options. I also opened ticket CS-204 so Customer Service can follow up this week.'], herramienta: ['', ''], actualizaciones: [] },
+    ],
+  },
+];
+const casoKajar = [
+  {
+    ruta: 'ceo',
+    rol: ['Dirección · CEO', 'Leadership · CEO'],
+    nombre: ['Panorama de la organización', 'Organization overview'],
+    eventos: [
+      { tipo: 'cliente', texto: ['Soy la CEO. ¿Cómo van las áreas este mes y dónde hace falta intervenir?', 'I’m the CEO. How are the departments doing this month, and where should I step in?'], herramienta: ['', ''], actualizaciones: [] },
+      { tipo: 'agente', texto: ['Voy a comparar las métricas agregadas de cada área con sus objetivos. Solo incluiré información que tu rol puede consultar.', 'I’ll compare each department’s aggregated metrics with its targets. I’ll only include information your role is allowed to see.'], herramienta: ['', ''], actualizaciones: [] },
+      { tipo: 'accion', texto: ['ODINE consulta a Dirección y reúne indicadores de Finanzas, Ventas, Operaciones y Atención al cliente.', 'ODINE checks Leadership and gathers indicators from Finance, Sales, Operations and Customer Service.'], herramienta: ['ODINE.resumen_ejecutivo(periodo="mes", nivel="agregado")', 'ODINE.executive_summary(period="month", level="aggregated")'], actualizaciones: [['Finanzas', 'Costos y presupuesto', 'Costs and budget'], ['Ventas', 'Metas y pipeline', 'Targets and pipeline'], ['Operaciones', 'SLA y trabajo pendiente', 'SLA and backlog'], ['Atención', 'Volumen y tiempos de respuesta', 'Volume and response times']] },
+      { tipo: 'agente', texto: ['Tres áreas están cerca de su objetivo. Operaciones es la principal oportunidad de mejora; el mayor desvío está en el trabajo pendiente. Aquí tienes el panorama del mes.', 'Three departments are near their targets. Operations is the main opportunity to improve, with backlog driving most of the gap. Here is this month’s overview.'], herramienta: ['', ''], actualizaciones: [], grafico: { titulo: ['Avance frente a objetivos · mes', 'Progress against targets · month'], metricas: [{ nombre: ['Finanzas', 'Finance'], valor: '96%', porcentaje: 96 }, { nombre: ['Atención al cliente', 'Customer service'], valor: '91%', porcentaje: 91 }, { nombre: ['Ventas', 'Sales'], valor: '84%', porcentaje: 84 }, { nombre: ['Operaciones', 'Operations'], valor: '76%', porcentaje: 76 }] } },
+      { tipo: 'cliente', texto: ['¿Puedes mostrarme qué equipo necesita apoyo primero?', 'Can you show me which team needs support first?'], herramienta: ['', ''], actualizaciones: [] },
+      { tipo: 'agente', texto: ['Operaciones. El equipo tiene más casos pendientes de lo habitual y está tardando más en cerrarlos. Puedo preparar un resumen para la reunión de liderazgo.', 'Operations. The team has more open work than usual and is taking longer to close it. I can prepare a summary for the leadership meeting.'], herramienta: ['', ''], actualizaciones: [] },
+    ],
+  },
+  {
+    ruta: 'team',
+    rol: ['Líder de equipo', 'Team lead'],
+    nombre: ['Métricas de mi equipo', 'My team’s metrics'],
+    eventos: [
+      { tipo: 'cliente', texto: ['¿Cómo va hoy mi equipo de soporte y qué deberíamos priorizar?', 'How is my support team doing today, and what should we prioritize?'], herramienta: ['', ''], actualizaciones: [] },
+      { tipo: 'agente', texto: ['Voy a revisar la cola y el cumplimiento de SLA de tu equipo, sin abrir datos de otras áreas.', 'I’ll check your team’s queue and SLA performance without accessing other departments’ data.'], herramienta: ['', ''], actualizaciones: [] },
+      { tipo: 'accion', texto: ['ODINE coordina a Operaciones y Atención al cliente con el alcance autorizado para tu rol.', 'ODINE coordinates Operations and Customer Service within the access allowed for your role.'], herramienta: ['ODINE.metricas_equipo(equipo="soporte", periodo="hoy")', 'ODINE.team_metrics(team="support", period="today")'], actualizaciones: [['Cola de soporte', '38 solicitudes recibidas', '38 requests received'], ['Métricas del equipo', '31 solicitudes resueltas', '31 requests resolved'], ['SLA', '7 solicitudes llevan más de 24 horas', '7 requests are older than 24 hours']] },
+      { tipo: 'agente', texto: ['El SLA va bien, pero hay siete solicitudes con más de 24 horas. Conviene empezar por esas para reducir el riesgo de incumplir el tiempo de respuesta.', 'SLA is on track, but seven requests are over 24 hours old. Start with those to reduce the risk of missing response targets.'], herramienta: ['', ''], actualizaciones: [], grafico: { titulo: ['Actividad del equipo · hoy', 'Team activity · today'], metricas: [{ nombre: ['SLA cumplido', 'SLA met'], valor: '94%', porcentaje: 94 }, { nombre: ['Resueltas', 'Resolved'], valor: '31 / 38', porcentaje: 82 }, { nombre: ['Más de 24 h', 'Over 24 hours'], valor: '7 casos', porcentaje: 18 }] } },
+      { tipo: 'cliente', texto: ['Prepara un resumen para el cambio de turno.', 'Prepare a summary for the shift handoff.'], herramienta: ['', ''], actualizaciones: [] },
+      { tipo: 'agente', texto: ['Resumen listo: 31 de 38 solicitudes resueltas, SLA de 94 % y siete casos prioritarios por antigüedad. No he cambiado asignaciones ni actualizado sistemas.', 'Summary ready: 31 of 38 requests resolved, 94% SLA, and seven priority cases based on age. I haven’t changed assignments or updated any systems.'], herramienta: ['', ''], actualizaciones: [] },
+    ],
+  },
+  {
+    ruta: 'support',
+    rol: ['Atención al cliente', 'Customer service'],
+    nombre: ['Revisar correo de cliente', 'Review a customer email'],
+    eventos: [
+      { tipo: 'cliente', texto: ['Revisa el correo de Acme: no puede entrar a su cuenta y está molesto. ¿Qué pasó y qué le respondo?', 'Review Acme’s email: they can’t access their account and are upset. What happened, and how should I reply?'], herramienta: ['', ''], actualizaciones: [] },
+      { tipo: 'agente', texto: ['Voy a cruzar el correo con el historial autorizado del CRM y los procedimientos de soporte para preparar una respuesta.', 'I’ll check the email against the authorized CRM history and support procedures to prepare a reply.'], herramienta: ['', ''], actualizaciones: [] },
+      { tipo: 'accion', texto: ['ODINE coordina a los asistentes de Atención, CRM y Conocimiento. El correo se clasifica por intención y urgencia.', 'ODINE coordinates Customer Service, CRM and Knowledge assistants. The email is classified by intent and urgency.'], herramienta: ['ODINE.clasificar_y_revisar(correo="Acme")', 'ODINE.classify_and_review(email="Acme")'], actualizaciones: [['Correo', 'Mensaje y contexto del caso consultados', 'Message and case context retrieved'], ['CRM', 'Historial autorizado de la cuenta', 'Authorized account history'], ['Conocimiento', 'Procedimiento de acceso consultado', 'Access procedure retrieved']] },
+      { tipo: 'agente', texto: ['Parece un bloqueo de acceso tras varios intentos; no encontré una interrupción general. Clasificación sugerida: acceso · prioridad alta. Borrador: “Hola, ya estamos revisando el bloqueo de acceso. Te guiaremos para recuperar la cuenta y te confirmaremos cuando quede resuelto.”', 'This looks like an account lock after several attempts; I found no general outage. Suggested classification: access · high priority. Draft: “Hi, we’re looking into the access lock. We’ll guide you through restoring the account and confirm once it’s resolved.”'], herramienta: ['', ''], actualizaciones: [] },
+      { tipo: 'cliente', texto: ['Prepara el borrador y marca el caso como prioridad alta, pero no envíes el correo.', 'Prepare the draft and mark the case high priority, but don’t send the email.'], herramienta: ['', ''], actualizaciones: [] },
+      { tipo: 'agente', texto: ['El borrador está listo y no se enviará. Cambiar la prioridad en el CRM requiere tu aprobación. ¿Apruebas esa actualización?', 'The draft is ready and won’t be sent. Changing priority in the CRM requires your approval. Do you approve that update?'], herramienta: ['', ''], actualizaciones: [] },
+      { tipo: 'cliente', texto: ['Sí, apruebo la prioridad alta. No envíes nada.', 'Yes, I approve high priority. Don’t send anything.'], herramienta: ['', ''], actualizaciones: [] },
+      { tipo: 'accion', texto: ['ODINE aplica únicamente el cambio aprobado y registra la acción. El borrador de correo queda sin enviar.', 'ODINE applies only the approved change and records the action. The email draft remains unsent.'], herramienta: ['CRM.actualizar_prioridad(caso="Acme", prioridad="alta", aprobado=true)', 'CRM.update_priority(case="Acme", priority="high", approved=true)'], actualizaciones: [['CRM', 'Prioridad alta guardada', 'High priority saved'], ['Registro de actividad', 'Aprobación documentada · correo sin enviar', 'Approval recorded · email not sent']] },
+      { tipo: 'agente', texto: ['Listo. El caso quedó con prioridad alta y el borrador sigue pendiente. No envié el correo.', 'Done. The case is now high priority and the draft is still pending. I did not send the email.'], herramienta: ['', ''], actualizaciones: [] },
+    ],
+  },
+  {
+    ruta: 'finance',
+    rol: ['Gerencia de Finanzas', 'Finance manager'],
+    nombre: ['Desviación del presupuesto', 'Budget variance'],
+    eventos: [
+      { tipo: 'cliente', texto: ['¿Qué está provocando la desviación del presupuesto de este mes?', 'What is driving this month’s budget variance?'], herramienta: ['', ''], actualizaciones: [] },
+      { tipo: 'agente', texto: ['Voy a contrastar los gastos y compromisos con el presupuesto, y revisar las áreas autorizadas para tu rol.', 'I’ll compare spending and commitments against budget and check the departments your role is allowed to access.'], herramienta: ['', ''], actualizaciones: [] },
+      { tipo: 'accion', texto: ['ODINE coordina Finanzas y Operaciones para identificar las principales variaciones, sin exponer información de otras áreas.', 'ODINE coordinates Finance and Operations to identify the main variances without exposing information from other departments.'], herramienta: ['ODINE.analizar_presupuesto(periodo="mes")', 'ODINE.analyze_budget(period="month")'], actualizaciones: [['Finanzas', 'Gastos ejecutados y presupuesto', 'Actual spending and budget'], ['Operaciones', 'Compromisos y costos por área', 'Commitments and costs by department'], ['Conocimiento', 'Criterios financieros autorizados', 'Authorized financial policies']] },
+      { tipo: 'agente', texto: ['La mayor diferencia está en gastos operativos, principalmente por costos de proveedores. Nómina está dentro de lo esperado. Aquí tienes las variaciones principales.', 'The largest variance is in operating expenses, driven mainly by vendor costs. Payroll is within expectations. Here are the main variances.'], herramienta: ['', ''], actualizaciones: [], grafico: { titulo: ['Desviación contra presupuesto', 'Variance against budget'], metricas: [{ nombre: ['Gastos operativos', 'Operating expenses'], valor: '+12%', porcentaje: 92 }, { nombre: ['Proveedores', 'Vendors'], valor: '+6%', porcentaje: 60 }, { nombre: ['Nómina', 'Payroll'], valor: '−1%', porcentaje: 18 }] } },
+      { tipo: 'cliente', texto: ['¿Puedes preparar un resumen para la reunión de presupuesto?', 'Can you prepare a summary for the budget meeting?'], herramienta: ['', ''], actualizaciones: [] },
+      { tipo: 'agente', texto: ['Listo. Preparé el resumen con las variaciones, las áreas de origen y los datos consultados. No modifiqué ningún registro financiero.', 'Done. I prepared the summary of the variances, their departments and the data reviewed. I didn’t change any financial records.'], herramienta: ['', ''], actualizaciones: [], documento: { nombre: ['Resumen de variaciones presupuestarias', 'Budget variance summary'], formato: 'PDF', paginas: ['2 páginas · Ejemplo', '2 pages · Demo'] } },
+    ],
+  },
+  {
+    ruta: 'sales',
+    rol: ['Liderazgo de Ventas', 'Sales lead'],
+    nombre: ['Oportunidades para hoy', 'Sales opportunities for today'],
+    eventos: [
+      { tipo: 'cliente', texto: ['¿Qué oportunidades debería atender primero hoy?', 'Which opportunities should I follow up on first today?'], herramienta: ['', ''], actualizaciones: [] },
+      { tipo: 'agente', texto: ['Voy a cruzar fechas de renovación, actividad reciente y solicitudes pendientes para ordenar las cuentas.', 'I’ll combine renewal dates, recent activity and pending requests to prioritize the accounts.'], herramienta: ['', ''], actualizaciones: [] },
+      { tipo: 'accion', texto: ['ODINE coordina Ventas y Datos; cada asistente consulta únicamente las cuentas y métricas permitidas para tu rol.', 'ODINE coordinates Sales and Data; each assistant only accesses accounts and metrics permitted for your role.'], herramienta: ['ODINE.priorizar_oportunidades(periodo="hoy")', 'ODINE.prioritize_opportunities(period="today")'], actualizaciones: [['CRM', 'Renovaciones e interacciones recientes', 'Renewals and recent interactions'], ['Datos', 'Señales de actividad por cuenta', 'Account activity signals'], ['Conocimiento', 'Criterios de seguimiento comercial', 'Sales follow-up guidelines']] },
+      { tipo: 'agente', texto: ['Empezaría por Acme: renueva pronto y lleva varios días sin seguimiento. Después atendería a Northstar, que pidió una propuesta, y a Solstice, que espera una respuesta.', 'Start with Acme: renewal is approaching and it has gone several days without follow-up. Next, contact Northstar, which requested a proposal, and Solstice, which is waiting for a response.'], herramienta: ['', ''], actualizaciones: [], grafico: { titulo: ['Prioridad de seguimiento · hoy', 'Follow-up priority · today'], metricas: [{ nombre: ['Acme · renovación', 'Acme · renewal'], valor: '5 días', porcentaje: 94 }, { nombre: ['Northstar · propuesta', 'Northstar · proposal'], valor: '3 días', porcentaje: 78 }, { nombre: ['Solstice · respuesta', 'Solstice · reply'], valor: '8 días', porcentaje: 64 }] } },
+      { tipo: 'cliente', texto: ['Prepara un recordatorio para Acme mañana.', 'Prepare a reminder for Acme tomorrow.'], herramienta: ['', ''], actualizaciones: [] },
+      { tipo: 'agente', texto: ['El recordatorio está preparado. Para guardarlo como tarea en el CRM necesito tu aprobación.', 'The reminder is ready. I need your approval before saving it as a CRM task.'], herramienta: ['', ''], actualizaciones: [] },
+      { tipo: 'cliente', texto: ['Aprobado. Guárdalo.', 'Approved. Save it.'], herramienta: ['', ''], actualizaciones: [] },
+      { tipo: 'accion', texto: ['ODINE crea solo la tarea aprobada y deja un registro de la acción.', 'ODINE creates only the approved task and records the action.'], herramienta: ['CRM.crear_tarea(cuenta="Acme", fecha="mañana", aprobado=true)', 'CRM.create_task(account="Acme", date="tomorrow", approved=true)'], actualizaciones: [['CRM', 'Recordatorio agregado a Acme', 'Reminder added to Acme'], ['Registro de actividad', 'Aprobación y tarea documentadas', 'Approval and task recorded']] },
+      { tipo: 'agente', texto: ['Listo. El recordatorio para Acme quedó guardado para mañana.', 'Done. The reminder for Acme is saved for tomorrow.'], herramienta: ['', ''], actualizaciones: [] },
+    ],
+  },
+];
+const { modo = 'servicios' } = Astro.props;
+const esKajar = modo === 'kajar';
+const escenarios = esKajar ? casoKajar : casos;
+---
+<div class:list={['demo', { 'demo-kajar': esKajar }]}>
+  {esKajar ? (
+    <div class="escenarios-kajar" role="group" aria-label="Escenarios de KAJAR / KAJAR scenarios">
+      {casoKajar.map((caso, i) => (
+        <button class="escenario-kajar" type="button" data-kajar-caso={i} data-ruta={caso.ruta} aria-pressed={i === 0 ? 'true' : 'false'}>
+          <span class="rol-kajar"><T es={caso.rol[0]} en={caso.rol[1]} /></span>
+          <strong><T es={caso.nombre[0]} en={caso.nombre[1]} /></strong>
+          <span class="pregunta-kajar"><T es={caso.eventos[0].texto[0]} en={caso.eventos[0].texto[1]} /></span>
+          <span class="probar-kajar"><T es="Probar escenario" en="Try scenario" /> <i aria-hidden="true">↗</i></span>
+        </button>
+      ))}
+    </div>
+  ) : (
+    <button class="abrir-demo" type="button" data-open-demo><T es="Probar ejemplo interactivo" en="Try interactive example" /><span aria-hidden="true">↗</span></button>
+  )}
+  <dialog class="demo-dialog" aria-labelledby={esKajar ? 'kajar-demo-title' : 'agentes-demo-title'}>
+    <div class="encabezado-demo">
+      <div>
+        <h3 id={esKajar ? 'kajar-demo-title' : 'agentes-demo-title'}><T es={esKajar ? 'KAJAR · demo interactiva' : 'Conversaciones de ejemplo'} en={esKajar ? 'KAJAR · interactive demo' : 'Conversation examples'} /></h3>
+        <p><T es={esKajar ? 'Simulación conceptual con datos ficticios; no está conectada a sistemas reales.' : 'Simulación: mensajes, herramientas y cambios en los sistemas.'} en={esKajar ? 'Concept demo with fictional data; it is not connected to live systems.' : 'Simulation: messages, tools and system updates.'} /></p>
+      </div>
+      <form method="dialog"><button class="cerrar-demo" type="submit"><T es="Cerrar" en="Close" /><span aria-hidden="true">×</span></button></form>
+    </div>
+    <div class="contenido-demo">
+      <p class="explicacion"><T es={esKajar ? 'Ejemplo de interacción empresarial con ODINE, asistentes especializados y aprobación antes de ejecutar cambios.' : 'Ejemplo de conversación con un agente en un caso de atención al cliente.'} en={esKajar ? 'Example of an enterprise interaction with ODINE, specialist assistants and approval before changes are made.' : 'Example conversation with an agent in a customer service case.'} /></p>
+      {esKajar ? (
+        <p class="escenario"><span>SCENARIO</span>{casoKajar.map((caso, i) => <span class="nombre-escenario" data-nombre-escenario={i} hidden={i !== 0}><T es={caso.nombre[0]} en={caso.nombre[1]} /></span>)}</p>
+      ) : (
+        <div class="opciones" role="group" aria-label="Ejemplos / Examples">
+          {escenarios.map((c, i) => <button data-caso={i} aria-pressed={i === 0 ? 'true' : 'false'}><T es={c.nombre[0]} en={c.nombre[1]} /></button>)}
+        </div>
+      )}
+      <div class="chat" aria-live="polite">
+        {escenarios.map((c, i) => (
+          <div class="conversacion" data-panel={i} hidden={i !== 0}>
+            {c.eventos.map((evento) => (
+              <div class:list={['evento', `evento-${evento.tipo}`]} hidden>
+                {evento.tipo === 'accion' ? (
+                  <div class="accion">
+                    <span class="tipo-evento"><T es={esKajar ? 'Coordinación de ODINE' : 'Herramientas del agente'} en={esKajar ? 'ODINE coordination' : 'Agent tools'} /></span>
+                    <code><T es={evento.herramienta[0]} en={evento.herramienta[1]} /></code>
+                    <p class="texto-accion"><T es={evento.texto[0]} en={evento.texto[1]} /></p>
+                    <div class="integraciones">
+                      {evento.actualizaciones.map(([sistema, accion, action]) => (
+                        <div class="actualizacion">
+                          <span class="marca" aria-hidden="true">✓</span>
+                          <strong><T es={sistema} en={sistema === 'Base de datos' ? 'Database' : sistema} /></strong>
+                          <span><T es={accion} en={action} /></span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                ) : (
+                  <div class:list={['burbuja', evento.tipo]}>
+                    <span class="tipo-evento"><T es={esKajar ? (evento.tipo === 'cliente' ? 'Equipo autorizado' : 'ODINE') : (evento.tipo === 'cliente' ? 'Cliente' : 'Agente')} en={esKajar ? (evento.tipo === 'cliente' ? 'Authorized team' : 'ODINE') : (evento.tipo === 'cliente' ? 'Customer' : 'Agent')} /></span>
+                    <p><T es={evento.texto[0]} en={evento.texto[1]} /></p>
+                    {evento.grafico && (
+                      <div class="mini-grafico">
+                        <strong><T es={evento.grafico.titulo[0]} en={evento.grafico.titulo[1]} /></strong>
+                        {evento.grafico.metricas.map((metrica) => (
+                          <div class="metrica">
+                            <span class="metrica-nombre"><T es={metrica.nombre[0]} en={metrica.nombre[1]} /></span>
+                            <span class="metrica-barra" aria-hidden="true"><i style={`width:${metrica.porcentaje}%`}></i></span>
+                            <b>{metrica.valor}</b>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                    {evento.documento && (
+                      <div class="documento-demo">
+                        <span class="icono-documento" aria-hidden="true">PDF</span>
+                        <span class="detalle-documento">
+                          <strong><T es={evento.documento.nombre[0]} en={evento.documento.nombre[1]} /></strong>
+                          <small>{evento.documento.formato} · <T es={evento.documento.paginas[0]} en={evento.documento.paginas[1]} /></small>
+                        </span>
+                        <button class="descargar-demo" type="button" data-demo-download><T es="Descargar" en="Download" /><span aria-hidden="true">↓</span></button>
+                        <span class="estado-descarga" data-demo-download-status role="status" hidden><T es="Solo demostración: no se descargó ningún archivo." en="Demo only: no file was downloaded." /></span>
+                      </div>
+                    )}
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        ))}
+        <div class="escribiendo" data-typing hidden aria-hidden="true">
+          <span data-typing-copy="reply"><T es={esKajar ? 'ODINE está preparando la respuesta' : 'El agente está escribiendo'} en={esKajar ? 'ODINE is preparing a response' : 'The agent is typing'} /></span>
+          <span data-typing-copy="tools" hidden><T es={esKajar ? 'ODINE coordina asistentes y fuentes' : 'El agente consulta los sistemas'} en={esKajar ? 'ODINE is coordinating assistants and sources' : 'The agent is checking the systems'} /></span>
+          <span data-typing-copy="customer" hidden><T es={esKajar ? 'El equipo está escribiendo' : 'El cliente está escribiendo'} en={esKajar ? 'The team is typing' : 'The customer is typing'} /></span>
+          <i></i><i></i><i></i>
+        </div>
+      </div>
+      <button class="repetir" type="button" data-replay hidden><T es="Repetir conversación" en="Replay conversation" /><span aria-hidden="true">↻</span></button>
+    </div>
+  </dialog>
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('.demo').forEach((demo) => {
+    const dialog = demo.querySelector<HTMLDialogElement>('.demo-dialog');
+    const abrir = demo.querySelector<HTMLButtonElement>('[data-open-demo]');
+    if (!dialog) return;
+    const botones = [...demo.querySelectorAll<HTMLButtonElement>('[data-caso], [data-kajar-caso]')];
+    const escenariosKajar = [...demo.querySelectorAll<HTMLButtonElement>('[data-kajar-caso]')];
+    const escribir = dialog.querySelector<HTMLElement>('[data-typing]')!;
+    const estadosEscritura = [...escribir.querySelectorAll<HTMLElement>('[data-typing-copy]')];
+    const repetir = dialog.querySelector<HTMLButtonElement>('[data-replay]')!;
+    const nombresEscenario = [...dialog.querySelectorAll<HTMLElement>('[data-nombre-escenario]')];
+    const reducido = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let actual = 0;
+    let timer = 0;
+    function reproducir(indice: number) {
+      window.clearTimeout(timer);
+      actual = indice;
+      botones.forEach((boton) => boton.setAttribute('aria-pressed', String(Number(boton.dataset.caso ?? boton.dataset.kajarCaso) === indice)));
+      nombresEscenario.forEach((nombre) => { nombre.hidden = Number(nombre.dataset.nombreEscenario) !== indice; });
+      const escenas = [...dialog!.querySelectorAll<HTMLElement>('[data-panel]')];
+      escenas.forEach((escena) => {
+        escena.hidden = Number(escena.dataset.panel) !== indice;
+        escena.classList.remove('activa');
+        escena.querySelectorAll<HTMLElement>('.evento').forEach((evento) => {
+          evento.hidden = true;
+          evento.classList.remove('entra');
+        });
+      });
+      const escena = escenas[indice];
+      const eventos = [...escena.querySelectorAll<HTMLElement>('.evento')];
+      repetir.hidden = true;
+      escribir.hidden = true;
+      let paso = 0;
+      function mostrar(evento: HTMLElement) {
+        escribir.hidden = true;
+        evento.hidden = false;
+        if (!reducido) evento.classList.add('entra');
+        evento.scrollIntoView({ block: 'nearest', behavior: reducido ? 'auto' : 'smooth' });
+      }
+      function tiempoLectura(evento: HTMLElement) {
+        const texto = evento.querySelector<HTMLElement>('.burbuja p, .texto-accion')?.textContent?.trim() ?? '';
+        return Math.min(2400, Math.max(1300, texto.length * 18));
+      }
+      function siguiente() {
+        if (paso >= eventos.length) {
+          escribir.hidden = true;
+          repetir.hidden = false;
+          return;
+        }
+        const evento = eventos[paso];
+        const esCliente = evento.classList.contains('evento-cliente');
+        const esAccion = evento.classList.contains('evento-accion');
+        escribir.hidden = false;
+        estadosEscritura.forEach((estado) => {
+          const estadoActual = esCliente ? 'customer' : esAccion ? 'tools' : 'reply';
+          estado.hidden = estado.dataset.typingCopy !== estadoActual;
+        });
+        timer = window.setTimeout(() => {
+          escribir.hidden = true;
+          mostrar(evento);
+          paso += 1;
+          timer = window.setTimeout(siguiente, tiempoLectura(evento));
+        }, esCliente ? 1000 : esAccion ? 1300 : 2000);
+      }
+      escena.classList.add('activa');
+      const primero = eventos[paso];
+      mostrar(primero);
+      paso += 1;
+      timer = window.setTimeout(siguiente, tiempoLectura(primero));
+    }
+    abrir?.addEventListener('click', () => { dialog.showModal(); reproducir(actual); });
+    dialog.addEventListener('close', () => {
+      window.clearTimeout(timer);
+      escribir.hidden = true;
+    });
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+    botones.filter((boton) => boton.dataset.caso !== undefined).forEach((boton) => boton.addEventListener('click', () => reproducir(Number(boton.dataset.caso))));
+    escenariosKajar.forEach((boton) => boton.addEventListener('click', () => {
+      const indice = Number(boton.dataset.kajarCaso);
+      const ruta = boton.dataset.ruta;
+      if (ruta) window.dispatchEvent(new CustomEvent<string>('kajar-scenario-change', { detail: ruta }));
+      dialog.showModal();
+      reproducir(indice);
+    }));
+    repetir.addEventListener('click', () => reproducir(actual));
+    dialog.querySelectorAll<HTMLButtonElement>('[data-demo-download]').forEach((button) => button.addEventListener('click', () => {
+      const estado = button.closest<HTMLElement>('.documento-demo')?.querySelector<HTMLElement>('[data-demo-download-status]');
+      if (estado) estado.hidden = false;
+      button.disabled = true;
+    }));
+  });
+</script>
+<style>
+  .demo { margin-top: 1rem; }
+  .demo-kajar { margin-top: 1.5rem; }
+  .abrir-demo { display: inline-flex; align-items: center; gap: .55rem; border: 1px solid var(--linea); border-radius: .4rem; background: transparent; color: var(--acento); padding: .5rem .7rem; font: 600 .82rem var(--body); cursor: pointer; }
+  .abrir-demo:hover { border-color: var(--acento-2); }
+  .demo-dialog { width: min(44rem, calc(100% - 2rem)); max-height: min(88vh, 48rem); margin: auto; overflow-y: auto; border: 1px solid var(--linea); border-radius: .8rem; background: var(--panel); color: var(--tinta); padding: clamp(1rem, 3vw, 1.5rem); }
+  .demo-dialog::backdrop { background: rgba(0, 0, 0, .72); }
+  .encabezado-demo { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--linea); padding-bottom: .8rem; }
+  .encabezado-demo h3 { margin: 0 0 .35rem; }
+  .encabezado-demo p, .explicacion { color: var(--suave); font-size: .86rem; }
+  .cerrar-demo { display: inline-flex; align-items: center; gap: .4rem; border: 0; background: transparent; color: var(--suave); font: 500 .8rem var(--body); cursor: pointer; }
+  .cerrar-demo span { color: var(--tinta); font-size: 1.25rem; }
+  .contenido-demo { margin-top: 1rem; }
+  .explicacion { margin-bottom: .8rem; }
+  .escenarios-kajar { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .8rem; }
+  .escenario-kajar { grid-column: span 2; display: flex; min-width: 0; min-height: 12rem; flex-direction: column; align-items: flex-start; padding: 1rem; border: 1px solid var(--linea); border-radius: .65rem; background: var(--panel); color: var(--tinta); text-align: left; cursor: pointer; transition: border-color .2s, transform .2s, background .2s; }
+  .escenario-kajar:nth-child(4) { grid-column: 2 / span 2; }
+  .escenario-kajar:nth-child(5) { grid-column: 4 / span 2; }
+  .escenario-kajar:hover, .escenario-kajar[aria-pressed="true"] { border-color: var(--acento-2); background: var(--panel-2); transform: translateY(-2px); }
+  .rol-kajar { color: var(--acento-2); font: 500 .64rem var(--mono); letter-spacing: .05em; text-transform: uppercase; }
+  .escenario-kajar strong { margin-top: .55rem; font: 650 1rem/1.3 var(--display); }
+  .pregunta-kajar { margin-top: .55rem; color: var(--suave); font-size: .78rem; line-height: 1.45; }
+  .probar-kajar { display: flex; align-items: center; gap: .4rem; margin-top: auto; padding-top: .75rem; color: var(--acento); font-size: .76rem; font-weight: 650; }
+  .probar-kajar i { font-style: normal; }
+  .escenario { display: flex; align-items: baseline; gap: .65rem; margin-bottom: .8rem; color: var(--tinta); font-size: .82rem; font-weight: 600; }
+  .escenario > span:first-child { color: var(--acento-2); font: 500 .63rem var(--mono); letter-spacing: .07em; }
+  .nombre-escenario { color: var(--tinta); font: 600 .82rem var(--body); letter-spacing: 0; }
+  .opciones { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .8rem; }
+  .opciones button, .repetir { display: inline-flex; align-items: center; gap: .4rem; font: 550 .78rem var(--body); border: 1px solid var(--linea); background: var(--panel-2); color: var(--tinta); border-radius: .4rem; padding: .4rem .65rem; cursor: pointer; }
+  .opciones button[aria-pressed="true"] { border-color: var(--acento-2); color: var(--acento); }
+  .chat { position: relative; min-height: 15rem; display: flex; flex-direction: column; gap: .55rem; background: var(--fondo); border: 1px solid var(--linea); border-radius: .55rem; padding: 1rem; }
+  .evento { display: flex; }
+  .burbuja, .accion { width: fit-content; max-width: min(90%, 32rem); padding: .65rem .8rem; border-radius: .65rem; }
+  .burbuja p, .texto-accion { font-size: .88rem; line-height: 1.5; }
+  .tipo-evento { display: block; margin-bottom: .25rem; color: var(--suave); font: 500 .65rem var(--mono); letter-spacing: .04em; text-transform: uppercase; }
+  .cliente { justify-content: flex-end; }
+  .cliente .burbuja { background: var(--panel-2); }
+  .agente .burbuja { background: var(--linea); }
+  .mini-grafico { display: grid; gap: .5rem; margin-top: .75rem; padding: .7rem; border: 1px solid color-mix(in srgb, var(--acento-2) 45%, var(--linea)); border-radius: .45rem; background: color-mix(in srgb, var(--fondo) 50%, transparent); }
+  .mini-grafico > strong { margin-bottom: .1rem; color: var(--tinta); font-size: .72rem; }
+  .metrica { display: grid; grid-template-columns: minmax(6rem, 1fr) minmax(3rem, 1.2fr) auto; align-items: center; gap: .55rem; font-size: .68rem; }
+  .metrica-nombre { color: var(--suave); }
+  .metrica-barra { height: .35rem; overflow: hidden; border-radius: 999px; background: var(--panel-2); }
+  .metrica-barra i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--acento-2), var(--acento)); }
+  .metrica b { color: var(--acento); font: 600 .68rem var(--mono); }
+  .documento-demo { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr) auto; align-items: center; gap: .65rem; margin-top: .75rem; padding: .65rem; border: 1px solid var(--linea); border-radius: .45rem; background: color-mix(in srgb, var(--fondo) 50%, transparent); }
+  .icono-documento { display: grid; width: 2.2rem; height: 2.6rem; place-items: center; border: 1px solid color-mix(in srgb, var(--calido) 60%, var(--linea)); border-radius: .3rem; color: var(--calido); font: 600 .58rem var(--mono); }
+  .detalle-documento { display: flex; min-width: 0; flex-direction: column; line-height: 1.35; }
+  .detalle-documento strong { font-size: .73rem; font-weight: 600; }
+  .detalle-documento small { color: var(--suave); font-size: .65rem; }
+  .descargar-demo { display: inline-flex; align-items: center; gap: .35rem; padding: .4rem .55rem; border: 1px solid var(--linea); border-radius: .35rem; background: var(--panel-2); color: var(--acento); font: 600 .68rem var(--body); cursor: pointer; }
+  .descargar-demo:disabled { opacity: .6; cursor: default; }
+  .estado-descarga { grid-column: 2 / -1; color: var(--suave); font-size: .65rem; }
+  .evento-accion { justify-content: center; }
+  .accion { width: min(100%, 34rem); border: 1px solid var(--linea); background: var(--panel); }
+  .accion code { display: block; overflow-wrap: anywhere; color: var(--acento); font: 500 .8rem var(--mono); }
+  .texto-accion { margin-top: .4rem; color: var(--suave); }
+  .integraciones { display: grid; gap: .35rem; margin-top: .6rem; }
+  .actualizacion { display: grid; grid-template-columns: 1rem 7rem minmax(0, 1fr); align-items: center; gap: .5rem; border: 1px solid var(--linea); border-radius: .4rem; padding: .45rem .55rem; font-size: .76rem; }
+  .actualizacion strong { color: var(--acento-2); font-weight: 600; }
+  .marca { color: var(--acento); font-size: .75rem; }
+  [hidden] { display: none !important; }
+  .escribiendo { display: flex; align-items: center; gap: .25rem; width: fit-content; max-width: 100%; padding: .55rem .7rem; border-radius: .65rem; background: var(--panel-2); color: var(--suave); font-size: .75rem; }
+  .escribiendo i { width: 5px; height: 5px; border-radius: 50%; background: var(--suave); animation: pulso .8s infinite alternate; }
+  .escribiendo i:nth-child(2) { animation-delay: .18s; }
+  .escribiendo i:nth-child(3) { animation-delay: .36s; }
+  .repetir { margin-top: .7rem; color: var(--acento); }
+  .entra { animation: aparece .28s ease both; }
+  @keyframes aparece { from { opacity: 0; translate: 0 8px; } to { opacity: 1; translate: 0 0; } }
+  @keyframes pulso { to { opacity: .25; translate: 0 -2px; } }
+  @media (max-width: 48rem) { .escenarios-kajar { grid-template-columns: 1fr; } .escenario-kajar, .escenario-kajar:nth-child(4), .escenario-kajar:nth-child(5) { grid-column: auto; min-height: 0; } }
+  @media (max-width: 32rem) { .actualizacion { grid-template-columns: 1rem minmax(0, 1fr); } .actualizacion > span:last-child { grid-column: 2; } .demo-dialog { max-height: 90vh; } .metrica { grid-template-columns: minmax(5rem, 1fr) minmax(2.5rem, 1fr) auto; gap: .35rem; } .documento-demo { grid-template-columns: 2.2rem minmax(0, 1fr); } .descargar-demo { grid-column: 1 / -1; justify-self: start; } .estado-descarga { grid-column: 1 / -1; } }
+  @media (prefers-reduced-motion: reduce) { .escribiendo i { animation: none; } .entra { animation: none; } }
+</style>

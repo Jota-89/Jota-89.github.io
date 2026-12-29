@@ -1,0 +1,53 @@
+---
+import T from './T.astro';
+import Agenda from './Agenda.astro';
+import { EMAIL, LINKEDIN } from '../config.js';
+
+const emailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(EMAIL)}`;
+---
+
+<footer id="contacto" class="ancho aparece">
+  <h2><T es="¿Hablamos?" en="Shall we talk?" /></h2>
+
+  <p>
+    <T
+      es="Siempre estoy abierto a buenas conversaciones, ideas interesantes y nuevos retos. Si tenés algo en mente, conversemos."
+      en="I'm always open to good conversations, interesting ideas and new challenges. If you have something in mind, let's talk."
+    />
+  </p>
+
+  <Agenda />
+
+  <p class="suave enlaces">
+    <a href={emailUrl} target="_blank" rel="noopener noreferrer">
+      <T es="O escribime directamente" en="Or email me directly" />
+    </a>
+
+    {LINKEDIN && <a href={LINKEDIN} target="_blank" rel="noopener noreferrer">LinkedIn</a>}
+  </p>
+</footer>
+
+<style>
+  footer {
+    text-align: center;
+    padding-block: 5rem;
+    border-top: 1px solid var(--linea);
+  }
+
+  footer h2 {
+    margin: 0 auto 1rem;
+    max-width: none;
+    text-align: center;
+  }
+
+  footer p {
+    margin-bottom: 1.5rem;
+  }
+
+  .enlaces {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin: 2rem auto 0;
+  }
+</style>
