@@ -54,7 +54,7 @@ import Demo from './Demo.astro';
       <Visual tipo="bi" />
       <h3><T es="Análisis de datos y BI" en="Data analysis and BI" /></h3>
       <p class="simple"><T es="Convertir los datos del negocio en reportes y gráficos que se entienden." en="Turning business data into reports and charts people can read." /></p>
-      <p class="suave"><T es="Tableros en Streamlit y Looker Studio, reportes automáticos de ventas, operaciones, inventario, contabilidad y mercadeo, y análisis por iniciativa propia." en="Dashboards in Streamlit and Looker Studio, automated reports for sales, operations, inventory, accounting and marketing, and self-initiated analysis." /></p>
+      <p class="suave"><T es="Tableros en Streamlit y Looker Studio (también manejo Power BI y Tableau), reportes automáticos de ventas, operaciones, inventario, contabilidad y mercadeo, y análisis por iniciativa propia." en="Dashboards in Streamlit and Looker Studio (I also use Power BI and Tableau), automated reports for sales, operations, inventory, accounting and marketing, and self-initiated analysis." /></p>
     </article>
   </div>
   <h3 class="sub"><T es="Fuera del trabajo" en="Outside of work" /></h3>
@@ -64,10 +64,10 @@ import Demo from './Demo.astro';
       <h3><T es="Candidatos a exoplanetas" en="Exoplanet candidates" /></h3>
       <p class="tipo"><T es="Investigación universitaria" en="University research" /></p>
       <p class="simple"><T es="Buscar, en datos de un telescopio, cuáles señales podrían ser planetas." en="Searching telescope data for the signals that could be planets." /></p>
-      <p class="suave"><T es="Datos de la misión Kepler de la NASA. Comparé nueve clasificadores y XGBoost salió primero, con ROC-AUC 0,980." en="NASA Kepler mission data. I compared nine classifiers and XGBoost came first, with ROC-AUC 0.980." /></p>
+      <p class="suave"><T es="Datos de la misión Kepler de la NASA. Comparé nueve clasificadores y XGBoost salió primero, con ROC-AUC 0,980 en el conjunto de prueba." en="NASA Kepler mission data. I compared nine classifiers and XGBoost came first, with ROC-AUC 0.980 on the test set." /></p>
       <h4><T es="Resultados" en="Results" /></h4>
       <ul class="puntos">
-        <li><T es="ROC-AUC 0,935 contra 589 casos que la NASA resolvió después." en="ROC-AUC 0.935 against 589 cases NASA resolved later." /></li>
+        <li><T es="Validación externa: ROC-AUC 0,935 en 589 casos que la NASA resolvió después, una prueba más exigente." en="External validation: ROC-AUC 0.935 on 589 cases NASA resolved later, a tougher test." /></li>
         <li><T es="Priorizó el 80 % de los planetas que luego se confirmaron." en="It prioritized 80% of the planets later confirmed." /></li>
         <li><T es="2 248 candidatos ordenados por probabilidad." en="2,248 candidates ranked by probability." /></li>
       </ul>
@@ -75,7 +75,8 @@ import Demo from './Demo.astro';
       <ul class="puntos">
         <li><T es="No da solo un sí o no: cada candidato trae su intervalo de incertidumbre." en="Not just yes or no: every candidate comes with an uncertainty interval." /></li>
         <li><T es="Agrega variables basadas en física y explica cada predicción con SHAP." en="It adds physics-based features and explains each prediction with SHAP." /></li>
-        <li><T es="Comparado con el sistema automático de la NASA (Robovetter), capta información distinta y lo complementa." en="Compared with NASA's automated system (Robovetter), it captures different information and complements it." /></li>
+        <li><T es="Prueba de Wilcoxon contra el sistema automático de la NASA (Robovetter) en 566 casos ya resueltos: las diferencias son significativas (W = 13 642, p < 0,001)." en="Wilcoxon signed-rank test against NASA's automated system (Robovetter) on 566 resolved cases: the differences are significant (W = 13,642, p < 0.001)." /></li>
+        <li><T es="Son complementarios: mi modelo distingue mejor los falsos positivos dudosos, y Robovetter da más confianza a los planetas claros." en="They complement each other: my model is better at spotting ambiguous false positives, and Robovetter is more confident on clear planets." /></li>
       </ul>
     </article>
     <article class="aparece">
